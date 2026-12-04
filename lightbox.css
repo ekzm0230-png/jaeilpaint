@@ -1,5 +1,5 @@
 /* 시공사례 사진 확대 뷰어(라이트박스) — index.html / cases.html 공통 */
-.case-media img{cursor:zoom-in}
+.case-media img,.case-hero img,.case-grid img{cursor:zoom-in}
 
 .lb{
   position:fixed; inset:0; z-index:9999;
@@ -62,7 +62,7 @@ body.lb-open{overflow:hidden}
 
 .lb-close:focus-visible,
 .lb-btn:focus-visible{outline:2px solid #fff; outline-offset:2px}
-.case-media img:focus-visible{outline:3px solid #47755E; outline-offset:-3px}
+.case-media img:focus-visible,.case-hero img:focus-visible,.case-grid img:focus-visible{outline:3px solid #47755E; outline-offset:-3px}
 
 @media (max-height:560px){
   .lb{padding-top:calc(env(safe-area-inset-top) + 52px); gap:6px}

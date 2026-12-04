@@ -240,6 +240,7 @@ ul,ol{list-style:none;margin:0;padding:0}
 }
 </style>
 <link rel="stylesheet" href="./lightbox.css?v=20261120b">
+<link rel="stylesheet" href="./cases-media.css?v=20261204a">
 </head>
 <body>
 
@@ -272,7 +273,7 @@ ul,ol{list-style:none;margin:0;padding:0}
     <h1>시공사례 전체보기</h1>
     <p class="lead">제일페인트가 <b>직접 시공한 경주 현장 8건</b>입니다.<br>지붕·옥상 방수부터 외벽 도장, 주차라인 도색, 컬러에폭시 바닥 마감까지 — 아래 카테고리를 눌러 원하는 작업만 골라 보세요.</p>
     <ul class="stats">
-      <li><b>7</b><span>시공 현장</span></li>
+      <li><b>8</b><span>시공 현장</span></li>
       <li><b>5</b><span>작업 분야</span></li>
       <li><b>경주</b><span>시내·외동 일대</span></li>
     </ul>
@@ -281,12 +282,12 @@ ul,ol{list-style:none;margin:0;padding:0}
 
 <nav class="tabs" aria-label="시공사례 카테고리 필터">
   <div class="wrap">
-    <button class="tab" type="button" data-filter="all" aria-pressed="true">전체<i>7</i></button>
+    <button class="tab" type="button" data-filter="all" aria-pressed="true">전체<i>8</i></button>
     <button class="tab" type="button" data-filter="roof" aria-pressed="false">지붕·옥상 방수<i>3</i></button>
-    <button class="tab" type="button" data-filter="wall" aria-pressed="false">외벽·실란트<i>3</i></button>
+    <button class="tab" type="button" data-filter="wall" aria-pressed="false">외벽·실란트<i>4</i></button>
     <button class="tab" type="button" data-filter="parking" aria-pressed="false">주차라인<i>1</i></button>
     <button class="tab" type="button" data-filter="floor" aria-pressed="false">바닥·에폭시<i>1</i></button>
-    <button class="tab" type="button" data-filter="res" aria-pressed="false">주택·상가·공공<i>5</i></button>
+    <button class="tab" type="button" data-filter="res" aria-pressed="false">주택·상가·공공<i>6</i></button>
   </div>
 </nav>
 
@@ -297,9 +298,8 @@ ul,ol{list-style:none;margin:0;padding:0}
 
       <div class="cases" id="cases">
         <article class="case wide" id="case-slate-roof" data-cat="roof res">
-          <div class="case-media duo">
-            <img src="./assets/cases/slate-roof-finish.jpg" width="900" height="506" alt="경주 주택 슬레이트 기와 지붕을 세라민 흑색으로 도장해 마감한 전경" loading="lazy">
-            <img src="./assets/cases/slate-roof-detail.jpg" width="900" height="506" alt="세라민 흑색으로 마감한 슬레이트 기와 표면의 광택과 기와 골 마감 상태" loading="lazy">
+          <div class="case-hero" data-rotate="./assets/cases/slate-roof-detail.jpg|세라민 흑색으로 마감한 슬레이트 기와 표면의 광택과 기와 골 마감 상태;./assets/cases/slate-roof-finish.jpg|경주 주택 슬레이트 기와 지붕을 세라민 흑색으로 도장해 마감한 전경">
+            <img src="./assets/cases/slate-roof-detail.jpg" width="900" height="506" alt="세라민 흑색으로 마감한 슬레이트 기와 표면의 광택과 기와 골 마감 상태" loading="lazy" decoding="async">
           </div>
           <div class="case-body">
             <p class="case-kind">주택 · 지붕</p>
@@ -314,9 +314,8 @@ ul,ol{list-style:none;margin:0;padding:0}
         </article>
 
         <article class="case" id="case-epoxy" data-cat="floor res">
-          <div class="case-media two">
-            <img src="./assets/cases/epoxy-floor-before.jpg" width="560" height="747" alt="경주 한옥 상가 내부 콘크리트 바닥에 컬러에폭시를 도장하기 전 시공 전 모습" loading="lazy">
-            <img src="./assets/cases/epoxy-floor-after.jpg" width="560" height="747" alt="경주 한옥 상가 바닥을 블루 마블 컬러에폭시 상도로 마감해 창호가 비칠 만큼 광택이 난 완성 모습" loading="lazy">
+          <div class="case-hero">
+            <img src="./assets/cases/epoxy-floor-after.jpg" width="560" height="747" alt="경주 한옥 상가 바닥을 블루 마블 컬러에폭시 상도로 마감해 창호가 비칠 만큼 광택이 난 완성 모습" loading="lazy" decoding="async">
           </div>
           <div class="case-body">
             <p class="case-kind">상가 바닥 · 컬러에폭시</p>
@@ -331,9 +330,8 @@ ul,ol{list-style:none;margin:0;padding:0}
         </article>
 
         <article class="case" id="case-dongcheon" data-cat="roof parking">
-          <div class="case-media two">
-            <img src="./assets/cases/dongcheon-roof.jpg" width="560" height="747" alt="경주 동천동 아파트 옥상 지붕 아스팔트 싱글을 적갈색으로 도장한 모습" loading="lazy">
-            <img src="./assets/cases/dongcheon-parking.jpg" width="560" height="747" alt="경주 동천동 아파트 주차구역 노면 표시를 백색 노면표지용 도료로 도색하는 작업 장면" loading="lazy">
+          <div class="case-hero" data-rotate="./assets/cases/dongcheon-roof.jpg|경주 동천동 아파트 옥상 지붕 아스팔트 싱글을 적갈색으로 도장한 모습;./assets/cases/dongcheon-parking.jpg|경주 동천동 아파트 주차구역 노면 표시를 백색 노면표지용 도료로 도색하는 작업 장면">
+            <img src="./assets/cases/dongcheon-roof.jpg" width="560" height="747" alt="경주 동천동 아파트 옥상 지붕 아스팔트 싱글을 적갈색으로 도장한 모습" loading="lazy" decoding="async">
           </div>
           <div class="case-body">
             <p class="case-kind">아파트 주차장 · 옥상 지붕</p>
@@ -347,8 +345,8 @@ ul,ol{list-style:none;margin:0;padding:0}
         </article>
 
         <article class="case" id="case-commercial" data-cat="wall res">
-          <div class="case-media">
-            <img src="./assets/cases/commercial-facade.jpg" width="900" height="563" alt="경주 상가 건물 외벽을 노랑과 진적색으로 도장한 모습" loading="lazy">
+          <div class="case-hero">
+            <img src="./assets/cases/commercial-facade.jpg" width="900" height="563" alt="경주 상가 건물 외벽을 노랑과 진적색으로 도장한 모습 — 간판과 지점명은 모자이크 처리" loading="lazy" decoding="async">
           </div>
           <div class="case-body">
             <p class="case-kind">상가 · 외벽</p>
@@ -363,9 +361,8 @@ ul,ol{list-style:none;margin:0;padding:0}
         </article>
 
         <article class="case" id="case-cafe" data-cat="wall res">
-          <div class="case-media duo">
-            <img src="./assets/cases/cafe-facade-before.jpg" width="900" height="506" alt="보양과 고소작업차로 카페 외벽을 도장하는 시공 중 전경" loading="lazy">
-            <img src="./assets/cases/cafe-facade-after.jpg" width="900" height="506" alt="상하 두 가지 색으로 도장을 마친 카페 외벽 정면 전경" loading="lazy">
+          <div class="case-hero" data-rotate="./assets/cases/cafe-facade-after.jpg|상하 두 가지 색으로 도장을 마친 카페 외벽 정면 전경;./assets/cases/cafe-facade-before.jpg|보양과 고소작업차로 카페 외벽을 도장하는 시공 중 전경">
+            <img src="./assets/cases/cafe-facade-after.jpg" width="900" height="506" alt="상하 두 가지 색으로 도장을 마친 카페 외벽 정면 전경" loading="lazy" decoding="async">
           </div>
           <div class="case-body">
             <p class="case-kind">상가 카페 · 외벽</p>
@@ -380,9 +377,8 @@ ul,ol{list-style:none;margin:0;padding:0}
         </article>
 
         <article class="case" id="case-industrial" data-cat="roof">
-          <div class="case-media duo">
-            <img src="./assets/cases/industrial-done-roof.jpg" width="1200" height="675" alt="경주 산업시설 옥탑 지붕에 녹색 우레탄 상도를 마감해 시공을 완료한 전경" loading="lazy">
-            <img src="./assets/cases/industrial-done-3f.jpg" width="1200" height="675" alt="경주 산업시설 3층 넓은 구역에 녹색 우레탄 상도를 마감한 완료 전경" loading="lazy">
+          <div class="case-hero" data-rotate="./assets/cases/industrial-done-roof.jpg|경주 산업시설 옥탑 지붕에 녹색 우레탄 상도를 마감해 시공을 완료한 전경;./assets/cases/industrial-done-3f.jpg|경주 산업시설 3층 넓은 구역에 녹색 우레탄 상도를 마감한 완료 전경;./assets/cases/industrial-urethane.jpg|경주 산업시설 옥상에 우레탄 중도를 도포해 구배를 잡는 작업 장면">
+            <img src="./assets/cases/industrial-done-roof.jpg" width="1200" height="675" alt="경주 산업시설 옥탑 지붕에 녹색 우레탄 상도를 마감해 시공을 완료한 전경" loading="lazy" decoding="async">
           </div>
           <div class="case-body">
             <p class="case-kind">산업시설 · 옥상</p>
@@ -399,9 +395,14 @@ ul,ol{list-style:none;margin:0;padding:0}
         </article>
 
         <article class="case" id="case-oedong" data-cat="wall res">
-          <div class="case-media duo">
-            <img src="./assets/cases/oedong-done-overview.jpg" width="1200" height="675" alt="경주 외동읍 공공시설 옥상 지붕 실란트 충진 및 테이프 제거를 마친 시공 완료 전경" loading="lazy">
-            <img src="./assets/cases/oedong-worker-sealant.jpg" width="900" height="562" alt="경주 외동읍 공공시설 옥상 이음부에 마스킹 테이프로 폭을 잡고 프라이머를 바른 뒤 실란트를 충진하는 작업 장면" loading="lazy">
+          <div class="case-hero" data-rotate="./assets/cases/oedong-done-overview.jpg|경주 외동읍 공공시설 옥상 지붕 실란트 충진 및 테이프 제거를 마친 시공 완료 전경;./assets/cases/oedong-done-detail.jpg|경주 외동읍 공공시설 옥상 판넬 이음부 실란트 마감을 따라 본 완료 전경;./assets/cases/oedong-worker-sealant.jpg|경주 외동읍 공공시설 옥상 이음부에 마스킹 테이프로 폭을 잡고 프라이머를 바른 뒤 실란트를 충진하는 작업 장면">
+            <img src="./assets/cases/oedong-done-overview.jpg" width="1200" height="675" alt="경주 외동읍 공공시설 옥상 지붕 실란트 충진 및 테이프 제거를 마친 시공 완료 전경" loading="lazy" decoding="async">
+          </div>
+          <div class="case-grid">
+            <img src="./assets/cases/oedong-masking-primer.jpg" width="900" height="562" alt="경주 외동읍 공공시설 옥상 이음부에 마스킹 테이프와 프라이머로 폭을 잡아 둔 작업 상태" loading="lazy" decoding="async">
+            <img src="./assets/cases/oedong-wash-overview.jpg" width="1200" height="675" alt="경주 외동읍 공공시설 옥상 바닥을 고압 세척하는 전경" loading="lazy" decoding="async">
+            <img src="./assets/cases/oedong-worker-wash.jpg" width="1200" height="675" alt="경주 외동읍 공공시설 옥상 바닥을 고압 세척하는 작업자" loading="lazy" decoding="async">
+            <img src="./assets/cases/oedong-roof-sealant.jpg" width="900" height="562" alt="경주 외동읍 공공시설 옥상 이음부에 사용한 실란트와 공구" loading="lazy" decoding="async">
           </div>
           <div class="case-body">
             <p class="case-kind">공공시설 · 지붕·옥상</p>
@@ -418,39 +419,22 @@ ul,ol{list-style:none;margin:0;padding:0}
         </article>
 
         <article class="case wide" id="case-oedong-exterior" data-cat="wall res">
-          <div class="case-media duo">
-            <img src="./assets/cases/oedong-exterior-done-3.jpg" width="1200" height="675" alt="경주 외동읍 공공시설 정면 현관과 외부 기둥, 담장까지 도장을 마친 시공 완료 전경" loading="lazy">
-            <img src="./assets/cases/oedong-exterior-done-1.jpg" width="1200" height="675" alt="경주 외동읍 공공시설 행복학습센터 외벽과 출입구 캐노피를 도장해 마감한 완료 전경" loading="lazy">
+          <div class="case-hero" data-rotate="./assets/cases/oedong-exterior-done-4.jpg|경주 외동읍 공공시설 측면 출입구와 외부 기둥·보를 도장해 마감한 완료 전경;./assets/cases/oedong-exterior-done-1.jpg|경주 외동읍 공공시설 정면 외벽과 출입구 캐노피를 도장해 마감한 완료 전경;./assets/cases/oedong-exterior-done-5.jpg|경주 외동읍 공공시설 출입구 상부 캐노피와 기둥 상부 도장 완료 모습">
+            <img src="./assets/cases/oedong-exterior-done-4.jpg" width="1200" height="675" alt="경주 외동읍 공공시설 측면 출입구와 외부 기둥·보를 도장해 마감한 완료 전경" loading="lazy" decoding="async">
           </div>
-          <div class="case-media duo">
-            <img src="./assets/cases/oedong-exterior-done-2.jpg" width="1200" height="675" alt="경주 외동읍 공공시설 서편 필로티와 경사로 난간 하부를 백색으로 마감한 완료 전경" loading="lazy">
-            <img src="./assets/cases/oedong-exterior-done-4.jpg" width="1200" height="675" alt="경주 외동읍 공공시설 측면 출입구와 외부 기둥·보를 도장해 마감한 완료 전경" loading="lazy">
-          </div>
-          <div class="case-media">
-            <img src="./assets/cases/oedong-exterior-done-5.jpg" width="1200" height="675" alt="경주 외동읍 공공시설 출입구 상부 캐노피와 기둥 상부 도장 완료 모습" loading="lazy">
-          </div>
-          <div class="case-media duo">
-            <img src="./assets/cases/oedong-exterior-before-1.jpg" width="1200" height="675" alt="경주 외동읍 공공시설 입구 데크 목재 난간과 좌측 분수대 벽체, 외벽 도장 시공 전 전경" loading="lazy">
-            <img src="./assets/cases/oedong-exterior-before-2.jpg" width="1200" height="675" alt="경주 외동읍 공공시설 우측 분수대 벽체와 담장 외부 도장 시공 전 상태" loading="lazy">
-          </div>
-          <div class="case-media duo">
-            <img src="./assets/cases/oedong-exterior-before-3.jpg" width="1200" height="675" alt="경주 외동읍 공공시설 담장 외벽의 얼룩과 오염, 도장 시공 전 상태" loading="lazy">
-            <img src="./assets/cases/oedong-exterior-before-4.jpg" width="800" height="1422" alt="경주 외동읍 공공시설 우측 출입구 상부 기둥과 보, 도장 시공 전 상태" loading="lazy">
-          </div>
-          <div class="case-media duo">
-            <img src="./assets/cases/oedong-exterior-stain-bench-work.jpg" width="1200" height="675" alt="경주 외동읍 공공시설 공원 벤치에 오일스테인을 붓으로 도포하는 작업 장면" loading="lazy">
-            <img src="./assets/cases/oedong-exterior-stain-walltop-done.jpg" width="1200" height="675" alt="경주 외동읍 공공시설 담장 상단 장식 목재에 오일스테인 도포를 마친 전경" loading="lazy">
-          </div>
-          <div class="case-media duo">
-            <img src="./assets/cases/oedong-exterior-stain-benches-done.jpg" width="1200" height="675" alt="경주 외동읍 공공시설 공원 벤치 3개에 오일스테인 마감을 마친 전경" loading="lazy">
-            <img src="./assets/cases/oedong-exterior-stain-walltop-finish.jpg" width="1200" height="675" alt="경주 외동읍 공공시설 담장 상단 장식 목재 마감 상태를 따라 본 전경" loading="lazy">
-          </div>
-          <div class="case-media">
-            <img src="./assets/cases/oedong-exterior-wall-work.jpg" width="1200" height="675" alt="경주 외동읍 공공시설 담장 외벽에 롤러로 도료를 도포하는 작업 장면" loading="lazy">
-          </div>
-          <div class="case-media duo">
-            <img src="./assets/cases/oedong-exterior-wall-done-1.jpg" width="800" height="1422" alt="경주 외동읍 공공시설 담장 모서리와 측면, 도장 마감을 마친 전경" loading="lazy">
-            <img src="./assets/cases/oedong-exterior-wall-done-2.jpg" width="1200" height="675" alt="경주 외동읍 공공시설 담장 전면과 정자 쪽, 도장 마감을 마친 전경" loading="lazy">
+          <div class="case-grid">
+            <img src="./assets/cases/oedong-exterior-done-2.jpg" width="1200" height="675" alt="경주 외동읍 공공시설 서편 필로티와 경사로 난간 하부를 백색으로 마감한 완료 전경" loading="lazy" decoding="async">
+            <img src="./assets/cases/oedong-exterior-done-3.jpg" width="1200" height="675" alt="경주 외동읍 공공시설 정면 현관과 외부 기둥, 담장까지 도장을 마친 시공 완료 전경" loading="lazy" decoding="async">
+            <img src="./assets/cases/oedong-exterior-wall-done-2.jpg" width="1200" height="675" alt="경주 외동읍 공공시설 담장 전면과 정자 쪽, 도장 마감을 마친 전경" loading="lazy" decoding="async">
+            <img src="./assets/cases/oedong-exterior-wall-done-1.jpg" width="800" height="1422" alt="경주 외동읍 공공시설 담장 모서리와 측면, 도장 마감을 마친 전경" loading="lazy" decoding="async">
+            <img src="./assets/cases/oedong-exterior-stain-walltop-done.jpg" width="1200" height="675" alt="경주 외동읍 공공시설 담장 상단 장식 목재에 오일스테인 도포를 마친 전경" loading="lazy" decoding="async">
+            <img src="./assets/cases/oedong-exterior-stain-walltop-finish.jpg" width="1200" height="675" alt="경주 외동읍 공공시설 담장 상단 장식 목재 마감 상태를 따라 본 전경" loading="lazy" decoding="async">
+            <img src="./assets/cases/oedong-exterior-stain-benches-done.jpg" width="1200" height="675" alt="경주 외동읍 공공시설 공원 벤치 3개에 오일스테인 마감을 마친 전경" loading="lazy" decoding="async">
+            <img src="./assets/cases/oedong-exterior-stain-bench-work.jpg" width="1200" height="675" alt="경주 외동읍 공공시설 공원 벤치에 오일스테인을 붓으로 도포하는 작업 장면" loading="lazy" decoding="async">
+            <img src="./assets/cases/oedong-exterior-before-1.jpg" width="1200" height="675" alt="경주 외동읍 공공시설 입구 데크 목재 난간과 좌측 분수대 벽체, 외벽 도장 시공 전 전경" loading="lazy" decoding="async">
+            <img src="./assets/cases/oedong-exterior-before-2.jpg" width="1200" height="675" alt="경주 외동읍 공공시설 우측 분수대 벽체와 담장 외부 도장 시공 전 상태" loading="lazy" decoding="async">
+            <img src="./assets/cases/oedong-exterior-before-3.jpg" width="1200" height="675" alt="경주 외동읍 공공시설 담장 외벽의 얼룩과 오염, 도장 시공 전 상태" loading="lazy" decoding="async">
+            <img src="./assets/cases/oedong-exterior-before-4.jpg" width="800" height="1422" alt="경주 외동읍 공공시설 우측 출입구 상부 기둥과 보, 도장 시공 전 상태" loading="lazy" decoding="async">
           </div>
           <div class="case-body">
             <p class="case-kind">공공시설 · 외벽·목재</p>
@@ -562,7 +546,7 @@ ul,ol{list-style:none;margin:0;padding:0}
   "about":{"@type":"LocalBusiness","name":"제일페인트","telephone":"+82-54-777-3640","address":{"@type":"PostalAddress","streetAddress":"금성로 252 1층","addressLocality":"경주시","addressRegion":"경북","addressCountry":"KR"}},
   "mainEntity":{
     "@type":"ItemList",
-    "numberOfItems":7,
+    "numberOfItems":8,
     "itemListElement":[
       {"@type":"ListItem","position":1,"name":"경주 주택 슬레이트 기와 지붕 도장","url":"https://ekzm0230-png.github.io/jaeilpaint/cases.html#case-slate-roof"},
       {"@type":"ListItem","position":2,"name":"경주 한옥 상가 컬러에폭시 바닥 도장","url":"https://ekzm0230-png.github.io/jaeilpaint/cases.html#case-epoxy"},
@@ -682,7 +666,8 @@ ul,ol{list-style:none;margin:0;padding:0}
   sync();
 })();
 </script>
-<script src="./lightbox.js?v=20261120a" defer></script>
+<script src="./case-rotate.js?v=20261204a" defer></script>
+<script src="./lightbox.js?v=20261204a" defer></script>
 <script src="./analytics-events.js?v=20261122a" defer></script>
 <script src="./visitor-counter.js?v=20261122a" defer></script>
 

@@ -1,5 +1,6 @@
 /* 시공사례 사진 확대 뷰어(라이트박스) — index.html / cases.html 공통
-   .case 카드 안의 .case-media 이미지를 클릭·탭하면 같은 사례 사진들을 좌우로 넘겨 볼 수 있습니다. */
+   .case 카드 안의 사진(.case-hero / .case-grid / .case-media)을 클릭·탭하면
+   같은 사례 사진들을 좌우로 넘겨 볼 수 있습니다. */
 (function () {
   if (document.getElementById('caseLightbox')) return;
 
@@ -45,7 +46,7 @@
     groups = [];
     index = new WeakMap();
     Array.prototype.forEach.call(document.querySelectorAll('.case'), function (card) {
-      var imgs = card.querySelectorAll('.case-media img');
+      var imgs = card.querySelectorAll('.case-media img:not([data-lb-skip]), .case-hero img:not([data-lb-skip]), .case-grid img:not([data-lb-skip])');
       if (!imgs.length) return;
       var heading = card.querySelector('h3');
       var title = heading ? (heading.textContent || '').replace(/\s+/g, ' ').trim() : '';
@@ -67,18 +68,33 @@
           img.setAttribute('aria-label', (img.getAttribute('alt') || title || '시공사례 사진') + ' — 크게 보기');
         }
         img.addEventListener('click', function () {
-          var pos = index.get(img);
+          var pos = syncItem(img);
           if (pos) open(pos.g, pos.i, img);
         });
         img.addEventListener('keydown', function (event) {
           if (event.key === 'Enter' || event.key === ' ' || event.key === 'Spacebar') {
             event.preventDefault();
-            var pos = index.get(img);
+            var pos = syncItem(img);
             if (pos) open(pos.g, pos.i, img);
           }
         });
       });
     });
+  }
+
+  /* 자동 순환으로 대표 사진이 바뀌었을 수 있으므로, 누른 사진의 지금 src·alt로 맞춰 둡니다. */
+  function syncItem(img) {
+    var pos = index.get(img);
+    if (!pos) return null;
+    var group = groups[pos.g];
+    var item = group && group.items[pos.i];
+    if (item) {
+      var src = img.currentSrc || img.src;
+      if (src) item.src = src;
+      var alt = (img.getAttribute('alt') || '').trim();
+      if (alt) item.alt = alt;
+    }
+    return pos;
   }
 
   function render() {
