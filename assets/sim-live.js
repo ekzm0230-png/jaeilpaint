@@ -375,7 +375,7 @@
     touch(x0, y0, x1 + 1, y1 + 1);
     commitAction({ x0: x0, y0: y0, x1: x1 + 1, y1: y1 + 1 });
     if (holes) count += holes;
-    if (count > S.W * S.H * 0.6) toast('사진의 대부분이 선택되었습니다. ‘허용 범위’를 낮춰 다시 눌러 보세요.');
+    if (count > S.W * S.H * 0.78) toast('사진의 대부분이 선택되었습니다. ‘허용 범위’를 낮춰 다시 눌러 보세요.');
     track('sim_fill', { tolerance: S.tol });
   }
 
@@ -784,6 +784,7 @@
     }
     var terms = query.split(/\s+/).filter(Boolean);
     var out = [];
+    var seenKey = {};
     var LIMIT = 80;
     for (var i = 0; i < DB.colors.length; i++) {
       var c = DB.colors[i];
@@ -799,6 +800,10 @@
         good = false; break;
       }
       if (good) {
+        /* 같은 칩번호·이름이 여러 차트에 중복 수록된 경우 한 번만 보여준다 */
+        var key = c[0] + '|' + (c[5] || c[2]) + '|' + (c[3] || '');
+        if (seenKey[key]) continue;
+        seenKey[key] = 1;
         out.push(i);
         if (out.length >= LIMIT) break;
       }
