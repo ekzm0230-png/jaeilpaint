@@ -50,7 +50,7 @@ gtag('config', 'G-S3R5BS3KSG');
 /* 사진 무대 */
 .stage{position:relative;display:flex;align-items:center;justify-content:center;min-height:280px;background:#0d1a16;border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(18,46,39,.16)}
 .stage.is-empty{background:#f2f5ef;border:1px dashed #b6c8bb;box-shadow:none}
-#cv{display:none;max-width:100%;max-height:min(70vh,660px);width:auto;height:auto;touch-action:pan-y;cursor:crosshair;background:#0d1a16}
+#cv{display:none;max-width:100%;max-height:min(70vh,660px);width:auto;height:auto;touch-action:pan-y;cursor:crosshair;background:#0d1a16;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 .stage.has-img #cv{display:block}
 .stage.has-img .empty{display:none}
 .stage.is-empty .stage-top{display:none}
@@ -60,7 +60,8 @@ gtag('config', 'G-S3R5BS3KSG');
 .empty .ebtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .empty .ebtns .btn{min-height:46px}
 .filelabel{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:6px;background:#183c33;color:#fff;font-size:.9375rem;font-weight:800;cursor:pointer;min-height:46px}
-.filelabel input{display:none}
+.filelabel{position:relative;overflow:hidden}
+.filelabel input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
 .filelabel:active{background:#122e27}
 .samples{display:flex;gap:8px;margin:4px 0 0;flex-wrap:wrap;justify-content:center}
 .samples button{padding:0;border:1px solid #cbd8cb;border-radius:10px;overflow:hidden;background:#fff;cursor:pointer;display:flex;flex-direction:column;width:96px;font:inherit}
@@ -69,7 +70,7 @@ gtag('config', 'G-S3R5BS3KSG');
 .samples span{font-size:.6875rem;font-weight:700;color:#4c6355;padding:4px 2px 5px;text-align:center}
 
 .stage-top{position:absolute;top:10px;right:10px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;z-index:3}
-.stage-top button{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:7px 11px;border:0;border-radius:999px;background:rgba(17,32,27,.66);color:#fff;font:inherit;font-size:.75rem;font-weight:800;letter-spacing:-.01em;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.stage-top button{display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:8px 12px;touch-action:manipulation;-webkit-touch-callout:none;user-select:none;border:0;border-radius:999px;background:rgba(17,32,27,.66);color:#fff;font:inherit;font-size:.75rem;font-weight:800;letter-spacing:-.01em;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .stage-top button:active{background:rgba(17,32,27,.9)}
 .stage-top button[aria-pressed="true"]{background:#c5a26d;color:#231b10}
 .stage-top button:disabled{opacity:.45}
@@ -100,7 +101,7 @@ gtag('config', 'G-S3R5BS3KSG');
 
 /* 인기 컬러 */
 .pop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:7px 6px;margin:0}
-.pop{background:none;border:0;padding:0;cursor:pointer;font:inherit;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:0}
+.pop{background:none;border:0;padding:0;cursor:pointer;font:inherit;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:0;touch-action:manipulation}
 .pop i{display:block;width:100%;aspect-ratio:1/1;border-radius:9px;border:1px solid rgba(17,24,39,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
 .pop em{font-style:normal;font-size:.6875rem;font-weight:700;color:#5f7167;letter-spacing:-.02em;white-space:nowrap}
 .pop.on i{outline:3px solid #183c33;outline-offset:1px}
@@ -120,7 +121,7 @@ gtag('config', 'G-S3R5BS3KSG');
 .results{margin:8px -13px -14px;padding:0;list-style:none;max-height:340px;overflow-y:auto;overscroll-behavior:contain;border-top:1px solid #edf0ec}
 .results li{border-bottom:1px solid #f1f4f0}
 .results li:last-child{border-bottom:0}
-.hit{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;font:inherit;text-align:left;padding:8px 13px;min-height:54px;cursor:pointer}
+.hit{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;font:inherit;text-align:left;padding:8px 13px;min-height:54px;cursor:pointer;touch-action:manipulation}
 .hit:active,.hit.on{background:#f2f5ef}
 .hit i{display:block;width:38px;height:38px;flex:none;border-radius:8px;border:1px solid rgba(17,24,39,.12)}
 .hit span{min-width:0;flex:1}
@@ -418,6 +419,6 @@ gtag('config', 'G-S3R5BS3KSG');
 
 <script src="./analytics-events.js?v=20261120b"></script>
 <script src="./visitor-counter.js?v=20261120b"></script>
-<script src="./assets/sim-live.js?v=20261205e"></script>
+<script src="./assets/sim-live.js?v=20261205f"></script>
 </body>
 </html>
