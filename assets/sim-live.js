@@ -128,7 +128,7 @@
     for (i = 0, p = 0; i < n; i++, p += 4) {
       luma[i] = (d[p] * 77 + d[p + 1] * 150 + d[p + 2] * 29) >> 8;
     }
-    var r = clamp(Math.round(Math.min(W, H) / 48), 4, 26);
+    var r = clamp(Math.round(Math.min(W, H) / 28), 6, 40);
     var iw = W + 1;
     var integral = new Uint32Array(iw * (H + 1));
     var y, x, row, acc;
@@ -178,10 +178,13 @@
         var i = row + x, q = i * 4;
         var a = mA[i];
         if (!a) { pd[q + 3] = 0; continue; }
-        /* 원본 국소 명도 대비 원본 명도 비율 → 그림자·얼룩·질감 유지 */
-        var k = (luma[i] + 12) / (mean[i] + 12);
-        k = Math.pow(k, 0.8);
-        if (k < 0.5) k = 0.5; else if (k > 1.5) k = 1.5;
+        /* 원본의 밝기(국소 평균)와 결(디테일)을 함께 살려 실제로 칠한 느낌을 낸다 */
+        var m = mean[i];
+        var base = 0.62 + 0.38 * (m / 255);
+        var detail = (luma[i] + 10) / (m + 10);
+        if (detail < 0.62) detail = 0.62; else if (detail > 1.45) detail = 1.45;
+        var k = base * detail;
+        if (k > 1.22) k = 1.22;
         var rr = cr * k, gg = cg * k, bb = cb * k;
         pd[q] = rr > 255 ? 255 : rr | 0;
         pd[q + 1] = gg > 255 ? 255 : gg | 0;
@@ -815,4 +818,9 @@
   /* ---------------- 시작 ---------------- */
   syncButtons();
   updateNote();
+
+  /* 디버그용(주소에 #debug를 붙였을 때만) — 일반 손님 화면에는 영향 없음 */
+  if (location.hash === '#debug') {
+    window.__sim = { S: S, db: function () { return DB; }, compose: composeRect };
+  }
 })();
