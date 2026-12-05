@@ -371,10 +371,66 @@
       return;
     }
 
+    var holes = fillSmallHoles(x0, y0, x1 + 1, y1 + 1);
     touch(x0, y0, x1 + 1, y1 + 1);
     commitAction({ x0: x0, y0: y0, x1: x1 + 1, y1: y1 + 1 });
+    if (holes) count += holes;
     if (count > S.W * S.H * 0.6) toast('사진의 대부분이 선택되었습니다. ‘허용 범위’를 낮춰 다시 눌러 보세요.');
     track('sim_fill', { tolerance: S.tol });
+  }
+
+  /* 자동 선택 뒤 남는 작은 구멍(밝은 얼룩 등)을 메운다. 큰 창·문은 그대로 둔다. */
+  function fillSmallHoles(x0, y0, x1, y1) {
+    var W = S.W, mask = S.mask;
+    var w = x1 - x0, h = y1 - y0;
+    if (w <= 0 || h <= 0) return 0;
+    var seen = new Uint8Array(w * h);
+    var stack = [];
+    function visit(px, py) {
+      var li = (py - y0) * w + (px - x0);
+      if (seen[li] || mask[py * W + px]) return;
+      seen[li] = 1;
+      stack.push(px, py);
+    }
+    var x, y;
+    for (x = x0; x < x1; x++) { visit(x, y0); visit(x, y1 - 1); }
+    for (y = y0; y < y1; y++) { visit(x0, y); visit(x1 - 1, y); }
+    while (stack.length) {
+      var py = stack.pop(), px = stack.pop();
+      if (px > x0) visit(px - 1, py);
+      if (px < x1 - 1) visit(px + 1, py);
+      if (py > y0) visit(px, py - 1);
+      if (py < y1 - 1) visit(px, py + 1);
+    }
+    var maxHole = Math.max(600, Math.round(w * h * 0.012));
+    var filled = 0;
+    for (y = y0; y < y1; y++) {
+      for (x = x0; x < x1; x++) {
+        var li = (y - y0) * w + (x - x0);
+        if (seen[li] || mask[y * W + x]) continue;
+        /* 닫힌 구멍 하나를 모아 크기를 재고, 작을 때만 채운다 */
+        var comp = [x, y];
+        var cells = [];
+        seen[li] = 1;
+        while (comp.length) {
+          var cy = comp.pop(), cx = comp.pop();
+          cells.push(cx, cy);
+          var nli;
+          var p;
+          if (cx > x0) { p = cx - 1; nli = (cy - y0) * w + (p - x0); if (!seen[nli] && !mask[cy * W + p]) { seen[nli] = 1; comp.push(p, cy); } }
+          if (cx < x1 - 1) { p = cx + 1; nli = (cy - y0) * w + (p - x0); if (!seen[nli] && !mask[cy * W + p]) { seen[nli] = 1; comp.push(p, cy); } }
+          if (cy > y0) { p = cy - 1; nli = (p - y0) * w + (cx - x0); if (!seen[nli] && !mask[p * W + cx]) { seen[nli] = 1; comp.push(cx, p); } }
+          if (cy < y1 - 1) { p = cy + 1; nli = (p - y0) * w + (cx - x0); if (!seen[nli] && !mask[p * W + cx]) { seen[nli] = 1; comp.push(cx, p); } }
+        }
+        if (cells.length / 2 <= maxHole) {
+          for (var k = 0; k < cells.length; k += 2) {
+            mask[cells[k + 1] * W + cells[k]] = 255;
+            filled++;
+          }
+        }
+      }
+    }
+    return filled;
   }
 
   /* ---------------- 브러시 / 지우개 ---------------- */
