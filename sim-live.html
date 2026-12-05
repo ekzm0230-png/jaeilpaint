@@ -163,11 +163,15 @@ gtag('config', 'G-S3R5BS3KSG');
 .fbox p{margin:0;font-size:.8125rem;line-height:1.65;color:#5b6d62}
 .fbox b{color:#192b29}
 .fbox .lock{display:inline-flex;align-items:center;gap:5px;font-weight:800;color:#295646}
-.fbox .cta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:10px;border-top:1px dashed #dfe6da}
-.fbox .cta a{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:9px 14px;border-radius:8px;font-size:.875rem;font-weight:800}
-.fbox .cta .tel{background:#183c33;color:#fff}
-.fbox .cta .ghostlink{border:1px solid #d5ded5;color:#31473b}
-.fbox .cta .tel b{color:#fff;font-size:1rem}
+/* 하단 강조 블록: base.css·studio.css의 섹션용 .cta와 이름이 겹쳐 어두운 배경·과도한 여백이 새어 들어오던 문제 수정(2026-12-05) → .ctarow로 분리하고 스타일을 직접 지정 */
+.fbox .ctarow{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;align-items:center;padding:16px;border-radius:12px;background:#183c33;text-align:center}
+.fbox .ctarow a{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:9px 14px;border-radius:8px;font-size:.875rem;font-weight:800;line-height:1.35}
+.fbox .ctarow .tel{background:transparent;color:#fff}
+.fbox .ctarow .tel b{color:#fff;font-size:1rem}
+.fbox .ctarow .ghostlink{border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.08);color:#f3f7f4}
+.fbox .ctarow .ghostlink:hover{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.85);color:#fff}
+.fbox .ctarow a:active{background:rgba(255,255,255,.24)}
+.fbox .ctarow a:focus-visible{outline:2px solid #f3f7f4;outline-offset:2px}
 
 /* 토스트 */
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,20px);z-index:90;max-width:min(92vw,480px);background:rgba(17,32,27,.94);color:#fff;font-size:.8125rem;font-weight:700;line-height:1.5;padding:11px 15px;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;text-align:center}
@@ -362,7 +366,7 @@ gtag('config', 'G-S3R5BS3KSG');
     <p class="lock">🔒 사진은 이 휴대폰 안에서만 처리됩니다</p>
     <p>사진은 서버로 전송·저장되지 않습니다. 인터넷이 끊겨도 이미 올린 사진으로 색을 바꿀 수 있고, 페이지를 닫으면 편집 내용은 사라집니다.</p>
     <p><b>화면 색과 실제 도료 색은 다릅니다.</b> 모니터·휴대폰 밝기와 조명에 따라 색이 달라 보일 수 있습니다. 발주 전에는 반드시 매장의 실물 컬러칩(견본)으로 대조해 주세요.</p>
-    <div class="cta">
+    <div class="ctarow">
       <a class="tel" href="tel:054-777-3640">매장 전화 <b>054-777-3640</b></a>
       <a class="ghostlink" href="./color-guide.html">색조합 자료집 보기</a>
       <a class="ghostlink" href="./simulations.html">시공 사진 색 비교 보기</a>
