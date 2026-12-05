@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<!-- Google 애널리틱스 4 (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-S3R5BS3KSG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-S3R5BS3KSG');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#183B33">
+<title>내 사진에 페인트 색 입혀보기 — 셀프 컬러 시뮬레이터 | 경주 제일페인트</title>
+<meta name="description" content="매장에서 QR로 접속해 내 공간 사진을 올리고 벽을 터치하면 삼화·노루 페인트 14,185색을 바로 입혀볼 수 있습니다. 사진은 서버로 전송되지 않고 휴대폰 안에서만 처리됩니다. 경주 제일페인트 054-777-3640.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="내 사진에 페인트 색 입혀보기 — 셀프 컬러 시뮬레이터">
+<meta property="og:description" content="사진 올리고 벽을 터치하면 삼화·노루 14,185색을 바로 입혀볼 수 있습니다. 조색 전 매장 컬러칩으로 실물 대조하세요.">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://ekzm0230-png.github.io/jaeilpaint/assets/og-store.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="경주 제일페인트 매장 정면 — NOROO·SAMHWA·팬톤 취급">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="셀프 컬러 시뮬레이터 | 경주 제일페인트">
+<meta name="twitter:description" content="내 사진에 삼화·노루 페인트 14,185색을 바로 입혀보세요.">
+<meta name="twitter:image" content="https://ekzm0230-png.github.io/jaeilpaint/assets/og-store.jpg">
+<link rel="canonical" href="https://ekzm0230-png.github.io/jaeilpaint/sim-live.html">
+<meta property="og:url" content="https://ekzm0230-png.github.io/jaeilpaint/sim-live.html">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="./base.css?v=20261120b">
+<link rel="stylesheet" href="./studio.css?v=20261122a">
+<style>
+/* ===== 셀프 컬러 시뮬레이터 (sim-live) ===== */
+.simhero{background:linear-gradient(152deg,#122e27 0%,#1d4438 58%,#2a5747 100%);color:#e6efe4;padding:clamp(26px,4vw,40px) 0 clamp(30px,4vw,44px)}
+.simhero .wrap{max-width:1240px}
+.simhero .kick{margin:0 0 10px;font-size:.8125rem;font-weight:800;letter-spacing:.04em;color:#8fd6c6}
+.simhero h1{margin:0 0 12px;color:#fff;font-size:clamp(1.55rem,4.2vw,2.35rem);line-height:1.32;font-weight:800;letter-spacing:-.035em}
+.simhero .lead{margin:0;max-width:44em;color:#c6d7c8;font-size:clamp(.9375rem,1.6vw,1.0625rem);line-height:1.72}
+.simhero .lead b{color:#fff}
+.hbadges{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0 0;padding:0;list-style:none}
+.hbadges li{font-size:.75rem;font-weight:700;color:#dcebe0;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);padding:5px 10px;border-radius:999px}
+
+.simwrap{max-width:1240px;margin:0 auto;padding:26px clamp(16px,4vw,56px) 8px;display:grid;grid-template-columns:minmax(0,1.32fr) minmax(320px,1fr);gap:clamp(18px,2.4vw,30px);align-items:start}
+.stagecol{min-width:0}
+.panel{display:grid;gap:12px;min-width:0}
+
+/* 사진 무대 */
+.stage{position:relative;display:flex;align-items:center;justify-content:center;min-height:280px;background:#0d1a16;border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(18,46,39,.16)}
+.stage.is-empty{background:#f2f5ef;border:1px dashed #b6c8bb;box-shadow:none}
+#cv{display:none;max-width:100%;max-height:min(70vh,660px);width:auto;height:auto;touch-action:pan-y;cursor:crosshair;background:#0d1a16}
+.stage.has-img #cv{display:block}
+.stage.has-img .empty{display:none}
+.stage.is-empty .stage-top{display:none}
+.empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center}
+.empty .et{margin:0;font-size:1rem;font-weight:800;color:#22463c}
+.empty .es{margin:0;font-size:.8125rem;color:#5f7167}
+.empty .ebtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.empty .ebtns .btn{min-height:46px}
+.filelabel{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:6px;background:#183c33;color:#fff;font-size:.9375rem;font-weight:800;cursor:pointer;min-height:46px}
+.filelabel input{display:none}
+.filelabel:active{background:#122e27}
+.samples{display:flex;gap:8px;margin:4px 0 0;flex-wrap:wrap;justify-content:center}
+.samples button{padding:0;border:1px solid #cbd8cb;border-radius:10px;overflow:hidden;background:#fff;cursor:pointer;display:flex;flex-direction:column;width:96px;font:inherit}
+.samples button:active{border-color:#183c33}
+.samples img{width:96px;height:64px;object-fit:cover;display:block}
+.samples span{font-size:.6875rem;font-weight:700;color:#4c6355;padding:4px 2px 5px;text-align:center}
+
+.stage-top{position:absolute;top:10px;right:10px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;z-index:3}
+.stage-top button{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:7px 11px;border:0;border-radius:999px;background:rgba(17,32,27,.66);color:#fff;font:inherit;font-size:.75rem;font-weight:800;letter-spacing:-.01em;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.stage-top button:active{background:rgba(17,32,27,.9)}
+.stage-top button[aria-pressed="true"]{background:#c5a26d;color:#231b10}
+.stage-top button:disabled{opacity:.45}
+.stage-note{position:absolute;left:10px;bottom:10px;z-index:3;margin:0;font-size:.6875rem;font-weight:700;color:#fff;background:rgba(17,32,27,.55);padding:5px 9px;border-radius:999px;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);pointer-events:none}
+.stage-note:empty{display:none}
+.busy{position:absolute;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;background:rgba(13,26,22,.72);color:#fff;font-size:.9375rem;font-weight:700}
+.busy[hidden]{display:none}
+.spin{width:18px;height:18px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;margin-right:8px;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* 현재 색 */
+.ccard{position:relative;display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 12px 12px}
+.cc-sw{width:66px;height:66px;border-radius:11px;flex:none;border:1px solid rgba(17,24,39,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.cc-body{min-width:0;flex:1;padding-bottom:2px}
+.cc-brand{margin:0;font-size:.75rem;font-weight:800;color:#295646;letter-spacing:.02em}
+.cc-chip{margin:1px 0 0;font-size:1.375rem;font-weight:900;color:#192b29;line-height:1.14;letter-spacing:-.01em}
+.cc-code{margin:2px 0 0;font-size:.75rem;color:#5f7167;font-variant-numeric:tabular-nums}
+.cc-name{margin:2px 0 0;font-size:.9375rem;font-weight:800;color:#374640;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cc-hex{position:absolute;right:11px;bottom:9px;font-size:.6875rem;color:#8b9a91;font-variant-numeric:tabular-nums}
+.warn{margin:0;padding:9px 10px;border-radius:9px;background:#FFF9EF;border:1px solid #F2E2C4;color:#8A4B0F;font-size:.8125rem;font-weight:800;text-align:center;letter-spacing:-.01em}
+
+/* 공통 카드 */
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 13px 14px}
+.card h2{margin:0;font-size:.9375rem;font-weight:800;color:#192b29;letter-spacing:-.02em}
+.card .sub{margin:3px 0 0;font-size:.75rem;color:#6b7c72;line-height:1.5}
+.cardhead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 8px}
+.cardhead .more{font-size:.75rem;font-weight:700;color:#295646}
+
+/* 인기 컬러 */
+.pop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:7px 6px;margin:0}
+.pop{background:none;border:0;padding:0;cursor:pointer;font:inherit;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:0}
+.pop i{display:block;width:100%;aspect-ratio:1/1;border-radius:9px;border:1px solid rgba(17,24,39,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.pop em{font-style:normal;font-size:.6875rem;font-weight:700;color:#5f7167;letter-spacing:-.02em;white-space:nowrap}
+.pop.on i{outline:3px solid #183c33;outline-offset:1px}
+.pop.on em{color:#183c33}
+
+/* 검색 */
+.search{display:flex;align-items:center;gap:8px;border:1px solid #cfd8cf;border-radius:10px;background:#fff;padding:0 11px;min-height:48px}
+.search:focus-within{border-color:#183c33;box-shadow:0 0 0 3px rgba(24,60,51,.1)}
+.search svg{width:18px;height:18px;flex:none;color:#7a8b81}
+.search input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:1rem;color:#192b29;padding:12px 0}
+.search input::-webkit-search-cancel-button{-webkit-appearance:none}
+.search button{border:0;background:none;color:#7a8b81;font:inherit;font-size:.75rem;font-weight:800;padding:8px 2px;cursor:pointer}
+.filter{display:flex;gap:6px;margin:8px 0 0}
+.filter button{min-height:34px;padding:5px 12px;border:1px solid #d5ded5;border-radius:999px;background:#fff;font:inherit;font-size:.75rem;font-weight:800;color:#41564a;cursor:pointer}
+.filter button.on{background:#183c33;border-color:#183c33;color:#fff}
+.count{margin:8px 0 0;font-size:.6875rem;color:#7a8b81;font-variant-numeric:tabular-nums}
+.results{margin:8px -13px -14px;padding:0;list-style:none;max-height:340px;overflow-y:auto;overscroll-behavior:contain;border-top:1px solid #edf0ec}
+.results li{border-bottom:1px solid #f1f4f0}
+.results li:last-child{border-bottom:0}
+.hit{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;font:inherit;text-align:left;padding:8px 13px;min-height:54px;cursor:pointer}
+.hit:active,.hit.on{background:#f2f5ef}
+.hit i{display:block;width:38px;height:38px;flex:none;border-radius:8px;border:1px solid rgba(17,24,39,.12)}
+.hit span{min-width:0;flex:1}
+.hit b{display:block;font-size:.875rem;font-weight:800;color:#192b29;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hit em{display:block;font-style:normal;font-size:.75rem;color:#5f7167;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hit small{display:block;font-size:.6875rem;color:#93a29a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.results .none{padding:14px 13px;font-size:.8125rem;color:#7a8b81;line-height:1.6}
+
+/* 도구 */
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;background:#eef2ec;padding:4px;border-radius:10px;margin:0}
+.seg button{min-height:42px;border:0;border-radius:8px;background:transparent;font:inherit;font-size:.875rem;font-weight:800;color:#3c5548;cursor:pointer}
+.seg button.on{background:#183c33;color:#fff;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.hint{margin:9px 0 0;font-size:.75rem;line-height:1.55;color:#6b7c72}
+.slider{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 10px;margin:9px 0 0}
+.slider span{font-size:.8125rem;font-weight:800;color:#3c5548}
+.slider output{font-size:.8125rem;font-weight:800;color:#183c33;font-variant-numeric:tabular-nums}
+.slider input[type=range]{grid-column:1/-1;width:100%;height:34px;margin:0;accent-color:#183c33}
+.slider[hidden]{display:none}
+.tactions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 0}
+.tactions button{min-height:44px;border:1px solid #d5ded5;border-radius:9px;background:#fff;font:inherit;font-size:.875rem;font-weight:800;color:#31473b;cursor:pointer}
+.tactions button:active{background:#f2f5ef}
+.tactions button:disabled{opacity:.45}
+
+/* 사용법 */
+.howto{max-width:1240px;margin:0 auto;padding:30px clamp(16px,4vw,56px) 6px}
+.howto h2{margin:0 0 4px;font-size:1.125rem;font-weight:800;letter-spacing:-.03em}
+.howto .lead{margin:0 0 14px;font-size:.875rem;color:#6b7c72}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0;padding:0;list-style:none}
+.steps li{background:#f6f8f4;border:1px solid #e3e9e0;border-radius:12px;padding:12px}
+.steps .n{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#183c33;color:#fff;font-size:.8125rem;font-weight:900;margin:0 0 7px}
+.steps b{display:block;font-size:.9375rem;color:#192b29;font-weight:800;margin:0 0 3px}
+.steps p{margin:0;font-size:.8125rem;line-height:1.6;color:#5b6d62}
+
+.footnote{max-width:1240px;margin:0 auto;padding:18px clamp(16px,4vw,56px) 40px}
+.fbox{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:10px}
+.fbox p{margin:0;font-size:.8125rem;line-height:1.65;color:#5b6d62}
+.fbox b{color:#192b29}
+.fbox .lock{display:inline-flex;align-items:center;gap:5px;font-weight:800;color:#295646}
+.fbox .cta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:10px;border-top:1px dashed #dfe6da}
+.fbox .cta a{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:9px 14px;border-radius:8px;font-size:.875rem;font-weight:800}
+.fbox .cta .tel{background:#183c33;color:#fff}
+.fbox .cta .ghostlink{border:1px solid #d5ded5;color:#31473b}
+.fbox .cta .tel b{color:#fff;font-size:1rem}
+
+/* 토스트 */
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,20px);z-index:90;max-width:min(92vw,480px);background:rgba(17,32,27,.94);color:#fff;font-size:.8125rem;font-weight:700;line-height:1.5;padding:11px 15px;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:880px){#toast{bottom:calc(84px + env(safe-area-inset-bottom))}}
+
+@media(max-width:980px){
+  .simwrap{grid-template-columns:minmax(0,1fr);padding-top:18px}
+  .steps{grid-template-columns:1fr}
+  .stage{min-height:240px}
+  #cv{max-height:56vh}
+}
+@media(max-width:420px){
+  .stage-top button{padding:6px 9px;font-size:.6875rem}
+  .cc-chip{font-size:1.25rem}
+  .pop-grid{grid-template-columns:repeat(auto-fill,minmax(50px,1fr))}
+}
+</style>
+</head>
+<body>
+
+<header class="mast">
+  <div class="mastin">
+    <a class="wordmark" href="./index.html"><i aria-hidden="true"></i><span>제일페인트<small>JAEIL PAINT</small></span></a>
+    <nav aria-label="주요 메뉴">
+      <a href="./index.html#cases">시공사례</a>
+      <a href="./index.html#services">시공 분야</a>
+      <a href="./color-guide.html">색조합 자료집</a>
+      <a href="./trends.html">컬러 트렌드</a>
+      <a href="./sim-live.html" aria-current="page">셀프 시뮬레이터</a>
+      <a href="./simulations.html">색 시뮬레이션</a>
+      <a href="./index.html#store">매장 안내</a>
+    </nav>
+    <a class="homebtn" href="./index.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l-6 6 6 6"/></svg>홈으로</a>
+    <a class="inquire" href="./index.html#contact">견적 문의</a>
+  </div>
+</header>
+
+<main>
+<section class="simhero">
+  <div class="wrap">
+    <p class="kick">매장 셀프 시뮬레이터 · 제일페인트</p>
+    <h1>내 공간 사진에<br>페인트 색을 바로 입혀보세요</h1>
+    <p class="lead">사진을 올리고 벽을 손가락으로 톡 누르면 <b>삼화·노루 페인트 14,185색</b> 중에서 골라 칠해볼 수 있습니다. 마음에 드는 색의 칩번호를 그대로 보여주시면 매장에서 바로 조색·발주 상담을 도와드립니다.</p>
+    <ul class="hbadges">
+      <li>삼화 7,321색 · 노루 6,864색</li>
+      <li>사진은 휴대폰 안에서만 처리</li>
+      <li>가입·로그인 없음</li>
+    </ul>
+  </div>
+</section>
+
+<div class="simwrap">
+  <div class="stagecol">
+    <div class="stage is-empty" id="stage">
+      <canvas id="cv" aria-label="사진에 페인트 색을 칠하는 편집 화면"></canvas>
+
+      <div class="empty" id="empty">
+        <p class="et">사진을 올려 주세요</p>
+        <p class="es">휴대폰 사진첩에서 고르거나 지금 찍을 수 있습니다</p>
+        <div class="ebtns">
+          <label class="filelabel">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.6 8.6h3.3l1.5-2.3h7.2l1.5 2.3h3.3v11H3.6z"/><circle cx="12" cy="13.9" r="3.1"/></svg>
+            카메라로 찍기
+            <input type="file" id="camIn" accept="image/*" capture="environment">
+          </label>
+          <button class="btn btn-ghost" type="button" id="pickFile">사진첩에서 고르기</button>
+          <input type="file" id="fileIn" accept="image/*" hidden>
+        </div>
+        <p class="es">사진이 없어도 아래 샘플로 바로 해볼 수 있습니다</p>
+        <div class="samples">
+          <button type="button" data-src="./assets/color-guide/shop-02.jpg" data-name="실내 벽"><img src="./assets/color-guide/shop-02.jpg" alt="실내 벽 샘플" loading="lazy"><span>실내 벽</span></button>
+          <button type="button" data-src="./assets/color-guide/eddy-56-kitchen.jpg" data-name="주방 수납"><img src="./assets/color-guide/eddy-56-kitchen.jpg" alt="주방 수납 샘플" loading="lazy"><span>주방 수납</span></button>
+          <button type="button" data-src="./assets/cases/oedong-exterior-before-3.jpg" data-name="외벽"><img src="./assets/cases/oedong-exterior-before-3.jpg" alt="외벽 샘플" loading="lazy"><span>외벽</span></button>
+        </div>
+      </div>
+
+      <div class="stage-top">
+        <button type="button" id="compare" aria-pressed="false" disabled title="누르고 있는 동안 원본">원본 비교</button>
+        <button type="button" id="save" disabled>PNG 저장</button>
+        <button type="button" id="change" disabled>사진 변경</button>
+      </div>
+      <p class="stage-note" id="stageNote"></p>
+      <div class="busy" id="busy" hidden><span class="spin" aria-hidden="true"></span>사진 준비 중…</div>
+    </div>
+
+    <p style="margin:9px 2px 0;font-size:.75rem;line-height:1.6;color:#6b7c72">
+      <b style="color:#295646">🔒 업로드한 사진은 서버로 전송되지 않고 고객님 휴대폰 안에서만 처리됩니다.</b>
+      저장 버튼을 누르기 전까지 어떤 사진도 외부로 나가지 않습니다.
+    </p>
+  </div>
+
+  <div class="panel">
+    <!-- 현재 선택 색 -->
+    <div class="ccard" id="ccard">
+      <div class="cc-sw" id="ccSw" style="background:#ECE7DB"></div>
+      <div class="cc-body">
+        <p class="cc-brand" id="ccBrand">삼화페인트</p>
+        <p class="cc-chip" id="ccChip">0001A</p>
+        <p class="cc-code" id="ccCode">SH S 0300-N</p>
+        <p class="cc-name" id="ccName">Milk White</p>
+      </div>
+      <span class="cc-hex" id="ccHex">#F6F3EF</span>
+    </div>
+    <p class="warn">조색·발주 전 매장 실물 컬러칩 대조 필수</p>
+
+    <!-- 인기 컬러 -->
+    <div class="card">
+      <div class="cardhead">
+        <h2>인기 컬러</h2>
+        <span class="more" id="popNote">24색</span>
+      </div>
+      <div class="pop-grid" id="popGrid"></div>
+    </div>
+
+    <!-- 검색 -->
+    <div class="card">
+      <div class="cardhead">
+        <h2>전체 컬러 검색</h2>
+        <span class="more" id="dbNote">불러오는 중…</span>
+      </div>
+      <label class="search" for="q">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.2 4.2"/></svg>
+        <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="칩번호·코드·색상명 (예: 0001A, MC 2015)">
+        <button type="button" id="qClear" aria-label="검색어 지우기">지우기</button>
+      </label>
+      <div class="filter" role="group" aria-label="브랜드 필터">
+        <button type="button" data-b="all" class="on">전체</button>
+        <button type="button" data-b="S">삼화</button>
+        <button type="button" data-b="N">노루</button>
+      </div>
+      <p class="count" id="count">삼화·노루 전체 색을 불러오는 중입니다…</p>
+      <ul class="results" id="results"></ul>
+    </div>
+
+    <!-- 도구 -->
+    <div class="card">
+      <div class="cardhead"><h2>칠하는 도구</h2></div>
+      <div class="seg" role="group" aria-label="선택 도구">
+        <button type="button" data-mode="auto" class="on">자동 선택</button>
+        <button type="button" data-mode="brush">브러시</button>
+        <button type="button" data-mode="erase">지우개</button>
+      </div>
+      <p class="hint" id="hint">벽이나 문을 손가락으로 톡 누르면 비슷한 색 영역이 한 번에 선택됩니다.</p>
+
+      <label class="slider" id="tolRow">
+        <span>허용 범위</span><output id="tolOut">28</output>
+        <input type="range" id="tol" min="5" max="90" step="1" value="28">
+      </label>
+      <label class="slider" id="brushRow" hidden>
+        <span>브러시 크기</span><output id="brushOut">36</output>
+        <input type="range" id="brush" min="10" max="90" step="1" value="36">
+      </label>
+      <label class="slider">
+        <span>발색 강도</span><output id="opOut">85%</output>
+        <input type="range" id="op" min="20" max="100" step="1" value="85">
+      </label>
+
+      <div class="tactions">
+        <button type="button" id="undo" disabled>되돌리기</button>
+        <button type="button" id="clearMask" disabled>영역 초기화</button>
+      </div>
+      <p class="hint" style="margin-top:10px">색을 바꾸면 칠한 영역에 바로 적용됩니다. ‘원본 비교’를 누르고 있는 동안 원래 사진이 보입니다.</p>
+    </div>
+  </div>
+</div>
+
+<section class="howto">
+  <h2>이렇게 하면 됩니다</h2>
+  <p class="lead">매장 카운터의 QR 코드로 접속하면 앱 설치 없이 바로 됩니다.</p>
+  <ol class="steps">
+    <li><span class="n">1</span><b>사진 올리기</b><p>칠하고 싶은 벽·문이 잘 보이게 찍거나 사진첩에서 고릅니다.</p></li>
+    <li><span class="n">2</span><b>벽 터치 · 색 고르기</b><p>벽을 톡 누르면 영역이 잡힙니다. 인기 컬러나 칩번호로 색을 고르세요.</p></li>
+    <li><span class="n">3</span><b>매장에 보여주기</b><p>화면의 브랜드·칩번호를 그대로 보여주시면 실물 컬러칩으로 맞춰 드립니다.</p></li>
+  </ol>
+</section>
+
+<section class="footnote">
+  <div class="fbox">
+    <p class="lock">🔒 사진은 이 휴대폰 안에서만 처리됩니다</p>
+    <p>사진은 서버로 전송·저장되지 않습니다. 인터넷이 끊겨도 이미 올린 사진으로 색을 바꿀 수 있고, 페이지를 닫으면 편집 내용은 사라집니다.</p>
+    <p><b>화면 색과 실제 도료 색은 다릅니다.</b> 모니터·휴대폰 밝기와 조명에 따라 색이 달라 보일 수 있습니다. 발주 전에는 반드시 매장의 실물 컬러칩(견본)으로 대조해 주세요.</p>
+    <div class="cta">
+      <a class="tel" href="tel:054-777-3640">매장 전화 <b>054-777-3640</b></a>
+      <a class="ghostlink" href="./color-guide.html">색조합 자료집 보기</a>
+      <a class="ghostlink" href="./simulations.html">시공 사진 색 비교 보기</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <p class="name">
+          <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <path d="M16 3.6c4.4 5.2 8.8 10.1 8.8 14.5A8.8 8.8 0 1 1 7.2 18.1C7.2 13.7 11.6 8.8 16 3.6z" fill="#fff" opacity=".92"/>
+            <path d="M16 12.1a6.1 6.1 0 0 1 6.1 6.1 6.1 6.1 0 0 1-6.1 6.1z" fill="#c5a26d"/>
+          </svg>
+          제일페인트
+        </p>
+        <p>경주에서 페인트를 취급하고<br>도장·방수 시공을 합니다.</p>
+        <p class="footer-tel"><a href="tel:054-777-3640">054-777-3640</a></p>
+        <p>경주 전 지역 출장 시공</p>
+      </div>
+
+      <div>
+        <h3>바로가기</h3>
+        <ul class="footer-list">
+          <li><a href="./index.html#cases">시공사례</a></li>
+          <li><a href="./cases.html">시공사례 전체보기</a></li>
+          <li><a href="./index.html#services">시공 분야</a></li>
+          <li><a href="./color-guide.html">색조합 자료집</a></li>
+          <li><a href="./trends.html">컬러 트렌드</a></li>
+          <li><a href="./sim-live.html">셀프 시뮬레이터</a></li>
+          <li><a href="./simulations.html">색 시뮬레이션</a></li>
+          <li><a href="./index.html#store">매장 안내</a></li>
+          <li><a href="./index.html#contact">견적 문의</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>매장 정보</h3>
+        <div class="footer-info">
+          <div><span class="k">주소</span>경북 경주시 금성로 252 1층 (노서동 120-19)</div>
+          <div><span class="k">영업시간</span>월~토 07:30~19:00</div>
+          <div><span class="k">취급 브랜드</span>삼화페인트 · 노루페인트 · 팬톤페인트 · 본덱스 · 테라코</div>
+          <div><span class="k">길찾기</span>
+            <a href="https://map.naver.com/p/search/%EA%B2%BD%EC%A3%BC%20%EC%A0%9C%EC%9D%BC%ED%8E%98%EC%9D%B8%ED%8A%B8" target="_blank" rel="noopener">네이버 지도</a>
+            ·
+            <a href="https://place.map.kakao.com/8516864" target="_blank" rel="noopener">카카오맵</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 제일페인트</span>
+      <span><a href="./privacy.html">개인정보 처리방침</a></span>
+      <span>경주 도장·방수 시공 · 옥상 방수 · 외벽 도장 · 주차라인 도색</span>
+    </div>
+    <p class="vc-visitors" data-visitor-counter hidden></p>
+  </div>
+</footer>
+
+<div class="callbar" role="group" aria-label="빠른 상담">
+  <a class="btn btn-navy" href="tel:054-777-3640">전화 상담</a>
+  <a class="btn btn-ghost" href="./index.html#contact">견적 문의</a>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="./analytics-events.js?v=20261120b"></script>
+<script src="./visitor-counter.js?v=20261120b"></script>
+<script src="./assets/sim-live.js?v=20261205a"></script>
+</body>
+</html>
