@@ -48,13 +48,13 @@ gtag('config', 'G-S3R5BS3KSG');
 .panel{display:grid;gap:12px;min-width:0}
 
 /* 사진 무대 */
-.stage{position:relative;display:flex;align-items:center;justify-content:center;min-height:280px;background:#0d1a16;border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(18,46,39,.16)}
-.stage.is-empty{background:#f2f5ef;border:1px dashed #b6c8bb;box-shadow:none}
+.stage{position:relative;display:flex;align-items:center;justify-content:center;min-height:0;background:#0d1a16;border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(18,46,39,.16)}
+.stage.is-empty{background:#f2f5ef;border:1px dashed #b6c8bb;box-shadow:none;min-height:280px}
 #cv{display:none;max-width:100%;max-height:min(70vh,660px);width:auto;height:auto;touch-action:pan-y;cursor:crosshair;background:#0d1a16;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 .stage.has-img #cv{display:block}
 .stage.has-img .empty{display:none}
 .stage.is-empty .stage-top{display:none}
-.empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center}
+.empty{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:22px 18px;text-align:center;width:100%}
 .empty .et{margin:0;font-size:1rem;font-weight:800;color:#22463c}
 .empty .es{margin:0;font-size:.8125rem;color:#5f7167}
 .empty .ebtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
@@ -174,7 +174,7 @@ gtag('config', 'G-S3R5BS3KSG');
 @media(max-width:980px){
   .simwrap{grid-template-columns:minmax(0,1fr);padding-top:18px}
   .steps{grid-template-columns:1fr}
-  .stage{min-height:240px}
+  .stage.is-empty{min-height:0}
   #cv{max-height:56vh}
 }
 @media(max-width:420px){
@@ -198,7 +198,6 @@ gtag('config', 'G-S3R5BS3KSG');
       <a href="./simulations.html">색 시뮬레이션</a>
       <a href="./index.html#store">매장 안내</a>
     </nav>
-    <a class="homebtn" href="./index.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l-6 6 6 6"/></svg>홈으로</a>
     <a class="inquire" href="./index.html#contact">견적 문의</a>
   </div>
 </header>
@@ -419,6 +418,6 @@ gtag('config', 'G-S3R5BS3KSG');
 
 <script src="./analytics-events.js?v=20261120b"></script>
 <script src="./visitor-counter.js?v=20261120b"></script>
-<script src="./assets/sim-live.js?v=20261205f"></script>
+<script src="./assets/sim-live.js?v=20261205g"></script>
 </body>
 </html>
