@@ -36,11 +36,14 @@
     paint: null, paintCtx: null, paintData: null,
     luma: null, mean: null,
     mask: null, maskA: null, scratch: null,
-    color: { r: 236, g: 231, b: 219, hex: '#ECE7DB' },
+    color: { r: 237, g: 238, b: 232, hex: '#EDEEE8' },
     opacity: 0.85,
     mode: 'auto',
     tol: 20,
-    brush: 36,
+    brushCss: 34,          /* 브러시 지름 — 화면(CSS) 픽셀 기준 */
+    viewW: 0,              /* 캔버스가 화면에 그려지는 실제 폭(px) — 브러시 지름 환산용 */
+    rect: null,            /* 문지르는 동안 재사용하는 캔버스 위치·크기 */
+    anyPaint: false,
     undo: [],
     hold: false,
     drawing: false,
@@ -101,6 +104,12 @@
     S.scratch = new Uint8Array(W * H);
     S.undo = [];
     S.hold = false;
+    S.anyPaint = false;
+    S.drawing = false;
+    S.last = null;
+    S.strokeBox = null;
+    S.viewW = 0;
+    S.rect = null;
 
     cv.width = W; cv.height = H;
     ctx = cv.getContext('2d');
@@ -221,8 +230,18 @@
   function touch(x0, y0, x1, y1) {
     updateMaskA(x0, y0, x1, y1);
     composeRect(x0, y0, x1, y1);
-    render();
+    if (S.hold) render(); else renderRect(x0, y0, x1, y1);
     syncButtons();
+  }
+
+  /* 바뀐 네모만 다시 그린다 — 손가락으로 문지르는 동안 화면 전체를 매번 그리지 않게 */
+  function renderRect(x0, y0, x1, y1) {
+    var X = clamp(Math.floor(x0) - 1, 0, S.W), Y = clamp(Math.floor(y0) - 1, 0, S.H);
+    var W = clamp(Math.ceil(x1) + 1, 0, S.W) - X, H = clamp(Math.ceil(y1) + 1, 0, S.H) - Y;
+    if (W <= 0 || H <= 0) return;
+    ctx.clearRect(X, Y, W, H);
+    ctx.drawImage(S.base, X, Y, W, H, X, Y, W, H);
+    ctx.drawImage(S.paint, X, Y, W, H, X, Y, W, H);
   }
 
   function render() {
@@ -277,6 +296,7 @@
     for (var y = 0; y < e.h; y++) {
       S.mask.set(e.data.subarray(y * e.w, (y + 1) * e.w), (e.y0 + y) * S.W + e.x0);
     }
+    recountPaint();
     touch(e.x0, e.y0, e.x0 + e.w, e.y0 + e.h);
   }
 
@@ -285,15 +305,20 @@
     beginAction();
     S.mask.fill(0);
     S.maskA.fill(0);
+    S.anyPaint = false;
     touch(0, 0, S.W, S.H);
     commitAction({ x0: 0, y0: 0, x1: S.W, y1: S.H });
     toast('칠한 영역을 초기화했습니다. 되돌리기로 복구할 수 있습니다.');
   }
 
   function hasPaint() {
+    return !!S.anyPaint;
+  }
+
+  function recountPaint() {
     var m = S.mask;
-    for (var i = 0; i < m.length; i += 7) { if (m[i]) return true; }
-    return false;
+    S.anyPaint = false;
+    for (var i = 0; i < m.length; i++) { if (m[i]) { S.anyPaint = true; return; } }
   }
 
   function syncButtons() {
@@ -372,6 +397,7 @@
     }
 
     var holes = fillSmallHoles(x0, y0, x1 + 1, y1 + 1);
+    S.anyPaint = true;
     touch(x0, y0, x1 + 1, y1 + 1);
     commitAction({ x0: x0, y0: y0, x1: x1 + 1, y1: y1 + 1 });
     if (holes) count += holes;
@@ -434,51 +460,103 @@
   }
 
   /* ---------------- 브러시 / 지우개 ---------------- */
-  function stampAt(x, y, r, erase) {
+  /* 브러시 지름은 화면(CSS) 픽셀 기준 — 손가락에 보이는 크기와 실제로 칠해지는 크기를 맞춘다 */
+  function brushRadiusImg() {
+    if (!S.has) return 8;
+    if (!S.viewW) S.viewW = cv.getBoundingClientRect().width || 1;
+    return Math.max(1.5, (S.brushCss / 2) * (S.W / S.viewW));
+  }
+
+  function expandBox(box, bb) {
+    if (!bb) return box;
+    if (!box) return { x0: bb.x0, y0: bb.y0, x1: bb.x1, y1: bb.y1 };
+    return {
+      x0: Math.min(box.x0, bb.x0), y0: Math.min(box.y0, bb.y0),
+      x1: Math.max(box.x1, bb.x1), y1: Math.max(box.y1, bb.y1)
+    };
+  }
+
+  /* 이전 점 → 현재 점을 잇는 '캡슐(둥근 선분)' 영역을 한 번에 칠한다.
+     손가락을 빠르게 움직여 중간 좌표가 건너뛰어도 선이 끊기지 않는다. */
+  function strokeSegment(ax, ay, bx, by, erase) {
+    if (!S.has) return null;
     var W = S.W, H = S.H, mask = S.mask;
-    var x0 = Math.max(0, Math.floor(x - r)), x1 = Math.min(W - 1, Math.ceil(x + r));
-    var y0 = Math.max(0, Math.floor(y - r)), y1 = Math.min(H - 1, Math.ceil(y + r));
-    var rr = r * r, soft = Math.max(1.2, r * 0.34);
-    for (var yy = y0; yy <= y1; yy++) {
-      var dy = yy - y, dy2 = dy * dy, row = yy * W;
-      for (var xx = x0; xx <= x1; xx++) {
-        var dx = xx - x, d2 = dx * dx + dy2;
+    var r = brushRadiusImg();
+    var x0 = Math.max(0, Math.floor(Math.min(ax, bx) - r) - 1);
+    var x1 = Math.min(W - 1, Math.ceil(Math.max(ax, bx) + r) + 1);
+    var y0 = Math.max(0, Math.floor(Math.min(ay, by) - r) - 1);
+    var y1 = Math.min(H - 1, Math.ceil(Math.max(ay, by) + r) + 1);
+    if (x1 < x0 || y1 < y0) return null;
+
+    var dx = bx - ax, dy = by - ay;
+    var len2 = dx * dx + dy * dy;
+    var rr = r * r;
+    var soft = Math.max(1.2, r * 0.28);
+    var added = 0;
+
+    for (var y = y0; y <= y1; y++) {
+      var row = y * W;
+      var py = y - ay;
+      for (var x = x0; x <= x1; x++) {
+        var px = x - ax;
+        var t = len2 > 0 ? (px * dx + py * dy) / len2 : 0;
+        if (t < 0) t = 0; else if (t > 1) t = 1;
+        var qx = px - dx * t, qy = py - dy * t;
+        var d2 = qx * qx + qy * qy;
         if (d2 > rr) continue;
         var a = (r - Math.sqrt(d2)) / soft;
         if (a <= 0) continue;
         if (a > 1) a = 1;
-        var i = row + xx;
+        var i = row + x;
         if (erase) {
-          mask[i] = (mask[i] * (1 - a)) | 0;
+          if (mask[i]) mask[i] = (mask[i] * (1 - a)) | 0;
         } else {
           var v = (a * 255) | 0;
-          if (v > mask[i]) mask[i] = v;
+          if (v > mask[i]) { mask[i] = v; added++; }
         }
       }
     }
+    if (added) S.anyPaint = true;
     return { x0: x0, y0: y0, x1: x1 + 1, y1: y1 + 1 };
   }
 
-  function drawLine(a, b) {
-    var r = S.brush;
-    var dist = Math.sqrt((b.x - a.x) * (b.x - a.x) + (b.y - a.y) * (b.y - a.y));
-    var step = Math.max(1.2, r * 0.3);
-    var n = Math.max(1, Math.ceil(dist / step));
-    var box = null;
-    for (var k = 1; k <= n; k++) {
-      var t = k / n;
-      var bb = stampAt(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t, r, S.mode === 'erase');
-      box = box ? {
-        x0: Math.min(box.x0, bb.x0), y0: Math.min(box.y0, bb.y0),
-        x1: Math.max(box.x1, bb.x1), y1: Math.max(box.y1, bb.y1)
-      } : bb;
-    }
-    return box;
+  /* ---------------- 브러시 크기 가이드(동그라미) ---------------- */
+  var ring = document.getElementById('brushRing');
+  var ringTimer = null;
+
+  function hideRing() {
+    if (ring) ring.hidden = true;
   }
 
-  /* ---------------- 포인터 ---------------- */
+  function showRing(clientX, clientY) {
+    if (!ring || !S.has || S.mode === 'auto') { hideRing(); return; }
+    var sr = stage.getBoundingClientRect();
+    var d = Math.max(16, S.brushCss);
+    ring.style.width = d + 'px';
+    ring.style.height = d + 'px';
+    ring.style.left = (clientX - sr.left) + 'px';
+    ring.style.top = (clientY - sr.top) + 'px';
+    ring.hidden = false;
+    if (ringTimer) { clearTimeout(ringTimer); ringTimer = null; }
+  }
+
+  function hideRingSoon() {
+    if (ringTimer) clearTimeout(ringTimer);
+    ringTimer = setTimeout(function () { ringTimer = null; hideRing(); }, 650);
+  }
+
+  /* 브러시·지우개로 바꾸거나 크기를 바꿀 때, 사진 가운데에 실제 크기 동그라미를 잠깐 보여준다 */
+  function previewRing() {
+    if (!ring || !S.has || S.mode === 'auto') return;
+    var cr = cv.getBoundingClientRect();
+    showRing(cr.left + cr.width / 2, cr.top + cr.height / 2);
+    if (ringTimer) clearTimeout(ringTimer);
+    ringTimer = setTimeout(function () { ringTimer = null; hideRing(); }, 1600);
+  }
+
+  /* ---------------- 포인터(터치·마우스·펜) ---------------- */
   function pointFrom(e) {
-    var rect = cv.getBoundingClientRect();
+    var rect = S.rect || (S.rect = cv.getBoundingClientRect());
     return {
       x: (e.clientX - rect.left) / rect.width * S.W,
       y: (e.clientY - rect.top) / rect.height * S.H
@@ -487,41 +565,52 @@
 
   cv.addEventListener('pointerdown', function (e) {
     if (!S.has) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    e.preventDefault();
     if (S.mode === 'auto') {
       S.tap = { x: e.clientX, y: e.clientY, t: Date.now() };
       return;
     }
-    if (e.pointerType === 'mouse' && e.button !== 0) return;
-    e.preventDefault();
     try { cv.setPointerCapture(e.pointerId); } catch (err) { /* 구형 브라우저 */ }
+    S.rect = null;
+    S.viewW = 0;
     S.drawing = true;
     S.last = pointFrom(e);
     beginAction();
-    var bb = stampAt(S.last.x, S.last.y, S.brush, S.mode === 'erase');
+    var bb = strokeSegment(S.last.x, S.last.y, S.last.x, S.last.y, S.mode === 'erase');
     S.strokeBox = bb;
-    touch(bb.x0, bb.y0, bb.x1, bb.y1);
-  });
+    showRing(e.clientX, e.clientY);
+    if (bb) touch(bb.x0, bb.y0, bb.x1, bb.y1);
+  }, { passive: false });
 
   cv.addEventListener('pointermove', function (e) {
-    if (!S.has || S.mode === 'auto' || !S.drawing) return;
+    if (!S.has) return;
+    if (S.mode === 'auto') { hideRing(); return; }
+    showRing(e.clientX, e.clientY);
+    if (!S.drawing) return;
     e.preventDefault();
-    var p = pointFrom(e);
-    var bb = drawLine(S.last, p);
-    S.last = p;
-    if (bb) {
-      S.strokeBox = S.strokeBox ? {
-        x0: Math.min(S.strokeBox.x0, bb.x0), y0: Math.min(S.strokeBox.y0, bb.y0),
-        x1: Math.max(S.strokeBox.x1, bb.x1), y1: Math.max(S.strokeBox.y1, bb.y1)
-      } : bb;
-      touch(bb.x0, bb.y0, bb.x1, bb.y1);
+    /* 휴대폰은 프레임 사이에 움직임을 몰아서 보낸다 → 쪼개진 좌표를 모두 이어서 칠한다 */
+    var evts = (typeof e.getCoalescedEvents === 'function' && e.getCoalescedEvents()) || null;
+    if (!evts || !evts.length) evts = [e];
+    if (evts.length > 80) evts = evts.slice(evts.length - 80);
+    var box = null;
+    for (var k = 0; k < evts.length; k++) {
+      var p = pointFrom(evts[k]);
+      var bb = strokeSegment(S.last.x, S.last.y, p.x, p.y, S.mode === 'erase');
+      S.last = p;
+      box = expandBox(box, bb);
     }
+    S.strokeBox = expandBox(S.strokeBox, box);
+    if (box) touch(box.x0, box.y0, box.x1, box.y1);
   }, { passive: false });
 
   function endStroke() {
+    hideRingSoon();
     if (!S.drawing) return;
     S.drawing = false;
     commitAction(S.strokeBox);
     S.strokeBox = null;
+    S.last = null;
   }
 
   cv.addEventListener('pointerup', function (e) {
@@ -542,6 +631,22 @@
     if (S.mode === 'auto') { S.tap = null; return; }
     endStroke();
   });
+
+  cv.addEventListener('pointerleave', function () { hideRingSoon(); });
+
+  window.addEventListener('resize', function () { S.viewW = 0; S.rect = null; });
+  window.addEventListener('orientationchange', function () { S.viewW = 0; S.rect = null; });
+  window.addEventListener('scroll', function () { S.rect = null; }, { passive: true });
+
+  /* 손가락으로 문지를 때 페이지가 따라 스크롤되거나 흔들리지 않게 막는다.
+     (CSS touch-action:none 과 함께 걸어 iOS 사파리에서도 확실히 동작하게 한다) */
+  function blockScroll(e) {
+    if (!S.has) return;
+    if (e.touches && e.touches.length > 1) return;
+    e.preventDefault();
+  }
+  cv.addEventListener('touchstart', blockScroll, { passive: false });
+  cv.addEventListener('touchmove', blockScroll, { passive: false });
 
   cv.addEventListener('contextmenu', function (e) { if (S.has) e.preventDefault(); });
 
@@ -583,24 +688,24 @@
   function updateNote() {
     if (!S.has) { noteEl.textContent = ''; return; }
     noteEl.textContent = S.mode === 'auto' ? '벽을 톡 누르면 영역이 선택됩니다'
-      : S.mode === 'brush' ? '손가락으로 문질러 칠하세요'
-      : '문질러 지우개로 지우세요';
+      : S.mode === 'brush' ? '문질러 칠하기 · 브러시 ' + Math.round(S.brushCss) + 'px'
+      : '문질러 지우기 · 지우개 ' + Math.round(S.brushCss) + 'px';
   }
 
-  function setMode(m) {
+  function setMode(m, quiet) {
     S.mode = m;
     Array.prototype.forEach.call(document.querySelectorAll('.seg button'), function (b) {
       b.classList.toggle('on', b.getAttribute('data-mode') === m);
     });
     tolRow.hidden = m !== 'auto';
     brushRow.hidden = m === 'auto';
-    cv.style.touchAction = m === 'auto' ? 'pan-y' : 'none';
     $('#hint').textContent = m === 'auto'
       ? '벽이나 문을 손가락으로 톡 누르면 비슷한 색 영역이 한 번에 선택됩니다. 밝기가 다른 부분은 한 번 더 눌러 영역을 더할 수 있습니다.'
       : m === 'brush'
-        ? '손가락으로 문질러 영역을 추가합니다. 벽 모서리나 자동 선택이 놓친 곳을 칠할 때 쓰세요.'
-        : '칠한 영역을 손가락으로 문질러 지웁니다. 자동 선택이 넘치게 잡았을 때 쓰세요.';
+        ? '손가락으로 문질러 영역을 칠합니다. 화면에 보이는 동그라미가 실제로 칠해지는 크기입니다. 벽 모서리나 자동 선택이 놓친 곳을 보정할 때 쓰세요.'
+        : '손가락으로 문질러 칠한 영역을 지웁니다. 화면에 보이는 동그라미가 실제로 지워지는 크기입니다.';
     updateNote();
+    if (!quiet) previewRing();
   }
   Array.prototype.forEach.call(document.querySelectorAll('.seg button'), function (b) {
     b.addEventListener('click', function () { setMode(b.getAttribute('data-mode')); });
@@ -611,8 +716,10 @@
     tolOut.textContent = tolIn.value;
   });
   brushIn.addEventListener('input', function () {
-    S.brush = +brushIn.value;
+    S.brushCss = +brushIn.value;
     brushOut.textContent = brushIn.value;
+    updateNote();
+    previewRing();
   });
 
   var opRaf = 0;
@@ -768,7 +875,11 @@
     Array.prototype.forEach.call(popGrid.children, function (b) {
       b.addEventListener('click', function () { selectColor(+b.getAttribute('data-i')); });
     });
-    $('#popNote').textContent = DB.pop.length + '색 · 삼화·노루';
+    $('#popNote').textContent = (function () {
+      var nN = 0;
+      DB.pop.forEach(function (p) { if (DB.colors[p.i][0] === 0) nN++; });
+      return DB.pop.length + '색 · ' + (nN === DB.pop.length ? '노루페인트' : nN + '색 노루');
+    })();
   }
 
   function normalize(q) {
@@ -877,6 +988,11 @@
   });
 
   /* ---------------- 시작 ---------------- */
+  /* 휴대폰은 손가락으로 칠하기 좋은 크기(34px)를 기본으로, PC는 26px */
+  S.brushCss = (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) ? 34 : 26;
+  brushIn.value = String(S.brushCss);
+  brushOut.textContent = String(S.brushCss);
+  setMode('auto', true);
   syncButtons();
   updateNote();
 

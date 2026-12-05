@@ -50,7 +50,7 @@ gtag('config', 'G-S3R5BS3KSG');
 /* 사진 무대 */
 .stage{position:relative;display:flex;align-items:center;justify-content:center;min-height:0;background:#0d1a16;border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(18,46,39,.16)}
 .stage.is-empty{background:#f2f5ef;border:1px dashed #b6c8bb;box-shadow:none;min-height:280px}
-#cv{display:none;max-width:100%;max-height:min(70vh,660px);width:auto;height:auto;touch-action:pan-y;cursor:crosshair;background:#0d1a16;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+#cv{display:none;max-width:100%;max-height:min(70vh,660px);width:auto;height:auto;touch-action:none;cursor:crosshair;background:#0d1a16;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;outline:none}
 .stage.has-img #cv{display:block}
 .stage.has-img .empty{display:none}
 .stage.is-empty .stage-top{display:none}
@@ -76,6 +76,9 @@ gtag('config', 'G-S3R5BS3KSG');
 .stage-top button:disabled{opacity:.45}
 .stage-note{position:absolute;left:10px;bottom:10px;z-index:3;margin:0;font-size:.6875rem;font-weight:700;color:#fff;background:rgba(17,32,27,.55);padding:5px 9px;border-radius:999px;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);pointer-events:none}
 .stage-note:empty{display:none}
+/* 브러시·지우개 크기 가이드 — 손가락 아래에 실제 칠해지는 지름을 보여준다 */
+#brushRing{position:absolute;left:0;top:0;z-index:5;width:34px;height:34px;border:2px solid #fff;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;box-shadow:0 0 0 1.5px rgba(12,26,21,.65),inset 0 0 0 1.5px rgba(12,26,21,.45)}
+#brushRing[hidden]{display:none}
 .busy{position:absolute;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;background:rgba(13,26,22,.72);color:#fff;font-size:.9375rem;font-weight:700}
 .busy[hidden]{display:none}
 .spin{width:18px;height:18px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;margin-right:8px;animation:sp .8s linear infinite}
@@ -231,6 +234,7 @@ gtag('config', 'G-S3R5BS3KSG');
   <div class="stagecol">
     <div class="stage is-empty" id="stage">
       <canvas id="cv" aria-label="사진에 페인트 색을 칠하는 편집 화면"></canvas>
+      <div id="brushRing" hidden aria-hidden="true"></div>
 
       <div class="empty" id="empty">
         <p class="et">사진을 올려 주세요</p>
@@ -270,14 +274,14 @@ gtag('config', 'G-S3R5BS3KSG');
   <div class="panel">
     <!-- 현재 선택 색 -->
     <div class="ccard" id="ccard">
-      <div class="cc-sw" id="ccSw" style="background:#ECE7DB"></div>
+      <div class="cc-sw" id="ccSw" style="background:#EDEEE8"></div>
       <div class="cc-body">
-        <p class="cc-brand" id="ccBrand">삼화페인트</p>
-        <p class="cc-chip" id="ccChip">0001A</p>
-        <p class="cc-code" id="ccCode">SH S 0300-N</p>
-        <p class="cc-name" id="ccName">Milk White</p>
+        <p class="cc-brand" id="ccBrand">노루페인트</p>
+        <p class="cc-chip" id="ccChip">WT 1022</p>
+        <p class="cc-code" id="ccCode" hidden></p>
+        <p class="cc-name" id="ccName">Cube White</p>
       </div>
-      <span class="cc-hex" id="ccHex">#F6F3EF</span>
+      <span class="cc-hex" id="ccHex">#EDEEE8</span>
     </div>
     <p class="warn">조색·발주 전 매장 실물 컬러칩 대조 필수</p>
 
@@ -325,8 +329,8 @@ gtag('config', 'G-S3R5BS3KSG');
         <input type="range" id="tol" min="5" max="90" step="1" value="20">
       </label>
       <label class="slider" id="brushRow" hidden>
-        <span>브러시 크기</span><output id="brushOut">36</output>
-        <input type="range" id="brush" min="10" max="90" step="1" value="36">
+        <span>브러시 크기</span><output id="brushOut">34</output>
+        <input type="range" id="brush" min="12" max="80" step="1" value="34">
       </label>
       <label class="slider">
         <span>발색 강도</span><output id="opOut">85%</output>
@@ -338,6 +342,7 @@ gtag('config', 'G-S3R5BS3KSG');
         <button type="button" id="clearMask" disabled>영역 초기화</button>
       </div>
       <p class="hint" style="margin-top:10px">색을 바꾸면 칠한 영역에 바로 적용됩니다. ‘원본 비교’를 누르고 있는 동안 원래 사진이 보입니다.</p>
+      <p class="hint" style="margin-top:4px">칠하는 동안에는 사진 위에서 페이지가 흔들리지 않습니다. 화면을 내리려면 사진 바깥 여백을 문질러 주세요.</p>
     </div>
   </div>
 </div>
@@ -429,6 +434,6 @@ gtag('config', 'G-S3R5BS3KSG');
 
 <script src="./analytics-events.js?v=20261120b"></script>
 <script src="./visitor-counter.js?v=20261120b"></script>
-<script src="./assets/sim-live.js?v=20261205h"></script>
+<script src="./assets/sim-live.js?v=20261206a"></script>
 </body>
 </html>
