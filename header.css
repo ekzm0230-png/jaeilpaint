@@ -1,0 +1,106 @@
+/* ==========================================================================
+   제일페인트 — 공통 상단 메뉴 (2026-12)
+   7개 페이지(index·cases·color-guide·trends·sim-live·simulations·privacy)가
+   같은 헤더 마크업과 같은 규칙을 쓰도록 마지막에 불러옵니다.
+   메뉴: 시공사례 · 시공 분야 · 색조합 자료집 · 컬러 트렌드 · 셀프 시뮬레이터 · 매장 안내 + 견적 문의
+   ========================================================================== */
+
+.mast{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.97);
+  -webkit-backdrop-filter:saturate(180%) blur(10px);
+  backdrop-filter:saturate(180%) blur(10px);
+  border-bottom:1px solid #dfe5dc;
+  box-shadow:0 1px 2px rgba(18,46,39,.045);
+}
+.mastin{
+  max-width:1240px;margin:auto;
+  padding:0 clamp(18px,4vw,52px);
+  min-height:74px;display:flex;align-items:center;gap:30px;
+}
+
+/* 워드마크 */
+.mast .wordmark{
+  display:flex;align-items:center;gap:10px;flex:none;
+  text-decoration:none;color:#163c31;line-height:1.04;
+  font-size:22px;letter-spacing:-.07em;font-weight:900;white-space:nowrap;
+}
+.mast .wordmark small{display:block;font:700 9.5px/1.7 Arial;letter-spacing:.19em;color:#4d6b5c}
+.mast .wordmark i{
+  width:26px;height:34px;flex:none;display:block;transform:skew(-12deg);
+  background:linear-gradient(to bottom,#183c33 0 28%,transparent 28% 35%,#52745b 35% 63%,transparent 63% 70%,#c5a26d 70%);
+}
+
+/* 메뉴 */
+.mast nav{display:flex;align-items:center;gap:26px;margin-left:auto}
+.mast nav a{
+  position:relative;display:inline-block;padding:6px 0;
+  color:#1b302c;font-weight:650;font-size:15px;letter-spacing:-.025em;white-space:nowrap;
+}
+.mast nav a::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:#183c33;
+  transform:scaleX(0);transform-origin:left center;transition:transform .22s ease;
+}
+.mast nav a:hover::after,.mast nav a:focus-visible::after,.mast nav a[aria-current="page"]::after{transform:scaleX(1)}
+.mast nav a[aria-current="page"]{color:#122e27;font-weight:800}
+
+/* 견적 문의 */
+.mast .inquire{
+  flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:11px 20px;min-height:42px;border-radius:4px;
+  background:#183c33;color:#fff!important;font-weight:750;font-size:15px;letter-spacing:-.02em;
+  white-space:nowrap;transition:background-color .16s ease,transform .16s ease;
+}
+.mast .inquire:hover{background:#0f2a24;transform:translateY(-1px)}
+
+/* ---------- 중간 폭: 메뉴 간격만 압축, 한 줄 유지 ---------- */
+@media (min-width:1061px) and (max-width:1180px){
+  .mastin{gap:22px}
+  .mast nav{gap:18px}
+  .mast nav a{font-size:14px}
+  .mast .wordmark{font-size:20px}
+  .mast .inquire{padding:10px 16px;font-size:14px}
+}
+@media (min-width:901px) and (max-width:1060px){
+  .mastin{gap:16px}
+  .mast nav{gap:13px}
+  .mast nav a{font-size:13.5px}
+  .mast .wordmark{font-size:18.5px}
+  .mast .wordmark i{width:22px;height:30px}
+  .mast .inquire{padding:9px 13px;font-size:13px;min-height:38px}
+}
+@media (min-width:821px) and (max-width:900px){
+  .mastin{gap:12px;padding-inline:18px}
+  .mast nav{gap:11px}
+  .mast nav a{font-size:13px}
+  .mast .wordmark{font-size:17.5px}
+  .mast .wordmark small{display:none}
+  .mast .inquire{padding:8px 12px;font-size:12.5px;min-height:36px}
+}
+
+/* ---------- 모바일·태블릿 세로: 2행 그리드(로고·버튼 / 메뉴 3×2) ---------- */
+@media (max-width:820px){
+  .mast{position:static}
+  .mastin{
+    display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+    gap:0 10px;padding:12px 18px 0;min-height:0;
+  }
+  .mast .wordmark{grid-row:1;grid-column:1;font-size:20px}
+  .mast .inquire{grid-row:1;grid-column:2;padding:8px 14px;font-size:13px;min-height:38px}
+  .mast nav{
+    grid-row:2;grid-column:1/-1;margin:10px 0 0;padding:2px 0 0;
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;
+    border-top:1px solid #e7ece4;
+  }
+  .mast nav a{padding:9px 0 10px;font-size:13.5px;text-align:center;letter-spacing:-.04em}
+  .mast nav a::after{display:none}
+  .mast nav a[aria-current="page"]{color:#122e27}
+  .mast nav a[aria-current="page"]::before{
+    content:"";position:absolute;left:22%;right:22%;bottom:5px;height:2px;background:#183c33;border-radius:2px;
+  }
+}
+@media (max-width:380px){
+  .mast .wordmark{font-size:18px}
+  .mast nav a{font-size:12.5px}
+  .mast .inquire{font-size:12.5px;padding:7px 11px}
+}

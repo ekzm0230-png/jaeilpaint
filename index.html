@@ -31,10 +31,11 @@ gtag('config', 'G-S3R5BS3KSG');
 <meta property="og:url" content="https://ekzm0230-png.github.io/jaeilpaint/">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="./base.css?v=20261120b">
-<link rel="stylesheet" href="./studio.css?v=20261205a">
+<link rel="stylesheet" href="./base.css?v=20261211b">
+<link rel="stylesheet" href="./studio.css?v=20261211b">
 <link rel="stylesheet" href="./lightbox.css?v=20261120b">
 <link rel="stylesheet" href="./cases-media.css?v=20261204a">
+<link rel="stylesheet" href="./header.css?v=20261211a">
 </head>
 <body>
 
@@ -63,7 +64,6 @@ gtag('config', 'G-S3R5BS3KSG');
       <a href="./color-guide.html">색조합 자료집</a>
       <a href="./trends.html">컬러 트렌드</a>
       <a href="./sim-live.html">셀프 시뮬레이터</a>
-      <a href="./simulations.html">색 시뮬레이션</a>
       <a href="#store">매장 안내</a>
     </nav>
     <a class="inquire" href="#contact">견적 문의</a>
@@ -73,20 +73,23 @@ gtag('config', 'G-S3R5BS3KSG');
 <main>
   <section id="about" class="coverhero">
     <div class="heroimage" aria-hidden="true">
-      <img src="./assets/hero/hero-store.jpg" alt="" class="hero-slide active" data-href="#store" data-title="제일페인트 금성로 매장" data-work="경주 금성로 252 · 조색·자재 상담" decoding="async" fetchpriority="high">
-      <img src="./assets/hero/hero-slate.jpg" alt="" class="hero-slide" data-href="#case-slate-roof" data-title="경주 주택 기와 지붕" data-work="세라민 흑색 · 에어리스 도장" decoding="async">
-      <img src="./assets/hero/hero-commercial.jpg" alt="" class="hero-slide" data-href="#case-commercial" data-title="경주 상가 외벽" data-work="외벽 도장 · 크랙 보수" decoding="async">
-      <img src="./assets/hero/hero-industrial.jpg" alt="" class="hero-slide" data-href="#case-industrial" data-title="경주 산업시설 옥상" data-work="우레탄 방수" decoding="async">
-      <img src="./assets/hero/hero-cafe.jpg" alt="" class="hero-slide" data-href="./cases.html#case-cafe" data-title="경주 카페 외벽" data-work="하도 · 에어리스 도장" decoding="async">
+      <img src="./assets/store-front.jpg" width="2048" height="1152" alt="" class="hero-slide active" data-href="#store" data-title="제일페인트 금성로 매장" data-work="경주 금성로 252 · 조색·자재 상담" decoding="async" fetchpriority="high">
+      <img src="./assets/cases/industrial-done-roof.jpg" width="1200" height="675" alt="" class="hero-slide" data-href="#case-industrial" data-title="경주 산업시설 옥상" data-work="우레탄 구배 방수 · 상도 마감" decoding="async">
+      <img src="./assets/cases/oedong-exterior-done-1.jpg" width="1200" height="675" alt="" class="hero-slide" data-href="./cases.html#case-oedong-exterior" data-title="외동 공공건물 외벽" data-work="외벽 도장 · 실란트 보수" decoding="async">
     </div>
     <div class="inside">
       <p class="eyeline">경주 전 지역 · 도장 · 방수 · 맞춤 조색</p>
       <h1>바탕부터 살피는<br>경주 제일페인트</h1>
-      <p>옥상 방수부터 외벽 도장, 맞춤 조색까지.<br>현장에서 상태를 확인하고 필요한 범위만 시공합니다.</p>
+      <p class="hero-lead">옥상 방수부터 외벽 도장, 맞춤 조색까지.<br>현장에서 상태를 확인하고 필요한 범위만 시공합니다.</p>
       <div class="herolinks">
         <a href="#cases">시공사례 보기</a>
         <a href="tel:+82547773640"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>전화 상담&nbsp; 054-777-3640</a>
       </div>
+      <ul class="hero-facts">
+        <li>현장 점검 후 견적</li>
+        <li>삼화·노루·팬톤 2,300색 즉석 조색</li>
+        <li>경주 전 지역 출장</li>
+      </ul>
     </div>
     <div class="hero-controls">
       <a class="caption" href="#store"><b>제일페인트 금성로 매장</b><span>경주 금성로 252 · 조색·자재 상담</span></a>
@@ -254,88 +257,10 @@ gtag('config', 'G-S3R5BS3KSG');
     </div>
   </section>
 
-  <section class="section" id="area">
-    <div class="wrap">
-      <h2 class="section-title">주요 시공 지역</h2>
-      <p class="section-lead">경주 전 지역으로 출장합니다. 동네 버튼을 누르면 아래 Google 지도에서 그 지역 위치를 바로 확인할 수 있습니다. 포항·울산·영천은 일정 협의 후 방문합니다.</p>
-
-      <div class="territory">
-        <div class="map-head">
-          <div><span>출장 시공 지도</span><h3 id="place-title" aria-live="polite">경주 전 지역</h3></div>
-          <button type="button" id="reset-map">전체 보기</button>
-        </div>
-        <div class="map-canvas google-canvas">
-          <iframe id="city-map" title="경주시 전체 Google 지도" src="https://maps.google.com/maps?q=%EA%B2%BD%EC%83%81%EB%B6%81%EB%8F%84%20%EA%B2%BD%EC%A3%BC%EC%8B%9C&amp;hl=ko&amp;z=10&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-          <iframe id="place-map" title="선택 지역 Google 지도" hidden referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-        </div>
-        <div class="map-controls">
-          <div class="place-buttons" aria-label="경주 주요 지역">
-            <button type="button" data-name="노서동" aria-pressed="false">노서동</button>
-            <button type="button" data-name="황오동" aria-pressed="false">황오동</button>
-            <button type="button" data-name="성건동" aria-pressed="false">성건동</button>
-            <button type="button" data-name="동천동" aria-pressed="false">동천동</button>
-            <button type="button" data-name="용강동" aria-pressed="false">용강동</button>
-            <button type="button" data-name="황성동" aria-pressed="false">황성동</button>
-            <button type="button" data-name="외동읍" aria-pressed="false">외동읍</button>
-            <button type="button" data-name="안강읍" aria-pressed="false">안강읍</button>
-            <button type="button" data-name="건천읍" aria-pressed="false">건천읍</button>
-            <button type="button" data-name="감포읍" aria-pressed="false">감포읍</button>
-            <button type="button" data-name="불국동" aria-pressed="false">불국동</button>
-            <button type="button" data-name="보문단지" aria-pressed="false">보문단지</button>
-          </div>
-          <details class="more-places">
-            <summary>경주 읍·면·동 더 보기</summary>
-            <div class="place-buttons">
-              <button type="button" data-name="강동면" aria-pressed="false">강동면</button>
-              <button type="button" data-name="광명동" aria-pressed="false">광명동</button>
-              <button type="button" data-name="교동" aria-pressed="false">교동</button>
-              <button type="button" data-name="구황동" aria-pressed="false">구황동</button>
-              <button type="button" data-name="남산동" aria-pressed="false">남산동</button>
-              <button type="button" data-name="내남면" aria-pressed="false">내남면</button>
-              <button type="button" data-name="노동동" aria-pressed="false">노동동</button>
-              <button type="button" data-name="덕동" aria-pressed="false">덕동</button>
-              <button type="button" data-name="도지동" aria-pressed="false">도지동</button>
-              <button type="button" data-name="동방동" aria-pressed="false">동방동</button>
-              <button type="button" data-name="동부동" aria-pressed="false">동부동</button>
-              <button type="button" data-name="문무대왕면" aria-pressed="false">문무대왕면</button>
-              <button type="button" data-name="배동" aria-pressed="false">배동</button>
-              <button type="button" data-name="배반동" aria-pressed="false">배반동</button>
-              <button type="button" data-name="보문동" aria-pressed="false">보문동</button>
-              <button type="button" data-name="북군동" aria-pressed="false">북군동</button>
-              <button type="button" data-name="북부동" aria-pressed="false">북부동</button>
-              <button type="button" data-name="사정동" aria-pressed="false">사정동</button>
-              <button type="button" data-name="산내면" aria-pressed="false">산내면</button>
-              <button type="button" data-name="서면" aria-pressed="false">서면</button>
-              <button type="button" data-name="서부동" aria-pressed="false">서부동</button>
-              <button type="button" data-name="서악동" aria-pressed="false">서악동</button>
-              <button type="button" data-name="석장동" aria-pressed="false">석장동</button>
-              <button type="button" data-name="성동동" aria-pressed="false">성동동</button>
-              <button type="button" data-name="손곡동" aria-pressed="false">손곡동</button>
-              <button type="button" data-name="신평동" aria-pressed="false">신평동</button>
-              <button type="button" data-name="암곡동" aria-pressed="false">암곡동</button>
-              <button type="button" data-name="양남면" aria-pressed="false">양남면</button>
-              <button type="button" data-name="율동" aria-pressed="false">율동</button>
-              <button type="button" data-name="인왕동" aria-pressed="false">인왕동</button>
-              <button type="button" data-name="천군동" aria-pressed="false">천군동</button>
-              <button type="button" data-name="천북면" aria-pressed="false">천북면</button>
-              <button type="button" data-name="충효동" aria-pressed="false">충효동</button>
-              <button type="button" data-name="탑동" aria-pressed="false">탑동</button>
-              <button type="button" data-name="현곡면" aria-pressed="false">현곡면</button>
-              <button type="button" data-name="황남동" aria-pressed="false">황남동</button>
-              <button type="button" data-name="황용동" aria-pressed="false">황용동</button>
-              <button type="button" data-name="효현동" aria-pressed="false">효현동</button>
-            </div>
-          </details>
-          <small><a id="google-link" href="https://www.google.com/maps/search/?api=1&amp;query=%EA%B2%BD%EC%83%81%EB%B6%81%EB%8F%84%20%EA%B2%BD%EC%A3%BC%EC%8B%9C" target="_blank" rel="noopener">Google 지도에서 열기</a> · <a href="https://map.naver.com/p/search/%EA%B2%BD%EC%A3%BC%20%EC%A0%9C%EC%9D%BC%ED%8E%98%EC%9D%B8%ED%8A%B8" target="_blank" rel="noopener">네이버 지도에서 매장 찾기</a></small>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section class="section section-alt" id="store">
     <div class="wrap">
-      <h2 class="section-title">매장 안내</h2>
-      <p class="section-lead">경주 금성로에서 삼화·노루·팬톤·본덱스·테라코를 취급하고 2,300여 색을 즉석 조색합니다. 지도에서 매장 위치를 바로 확인하실 수 있습니다.</p>
+      <h2 class="section-title">매장 · 출장 안내</h2>
+      <p class="section-lead">경주 금성로 매장에서 삼화·노루·팬톤 2,300여 색을 즉석 조색합니다. 경주 전 지역으로 출장하고, 아래 지도에서 <strong>매장 위치</strong>와 <strong>동네별 출장 지역</strong>을 한 번에 확인하실 수 있습니다.</p>
 
       <div class="store-grid">
         <aside class="store-panel" aria-labelledby="store-info-title">
@@ -356,7 +281,7 @@ gtag('config', 'G-S3R5BS3KSG');
               </li>
               <li>
                 <span class="k">영업시간</span>
-                <span class="v">월~토 07:30 ~ 19:00<span>일요일·공휴일 휴무</span></span>
+                <span class="v">평일 07:30~18:30<br>토요일 07:30~18:00<span>일요일·공휴일 휴무</span></span>
               </li>
               <li>
                 <span class="k">취급 브랜드</span>
@@ -378,9 +303,76 @@ gtag('config', 'G-S3R5BS3KSG');
           </div>
         </aside>
 
-        <div class="store-map">
-          <iframe title="제일페인트 매장 위치 — 경북 경주시 금성로 252" src="https://maps.google.com/maps?q=35.8399029759897,129.2073638790518&amp;hl=ko&amp;z=17&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-          <p class="store-map-note"><span>경북 경주시 금성로 252 1층 (노서동 120-19)</span><a href="https://www.google.com/maps/search/?api=1&amp;query=%EA%B2%BD%EB%B6%81%20%EA%B2%BD%EC%A3%BC%EC%8B%9C%20%EA%B8%88%EC%84%B1%EB%A1%9C%20252" target="_blank" rel="noopener">Google 지도에서 길찾기 →</a></p>
+        <div class="map-card" id="area">
+          <div class="map-head">
+            <div><span>매장 · 출장 지도</span><h3 id="place-title" aria-live="polite">제일페인트 매장</h3></div>
+            <button type="button" id="reset-map">경주 전체 보기</button>
+          </div>
+          <div class="map-canvas google-canvas">
+            <iframe id="place-map" title="제일페인트 매장과 경주 출장 지역 Google 지도" src="https://maps.google.com/maps?q=35.8399029759897,129.2073638790518&amp;hl=ko&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          </div>
+          <div class="map-controls">
+            <p class="map-caption">동네를 고르면 같은 지도가 그 지역으로 이동합니다. 포항·울산·영천은 일정 협의 후 방문합니다.</p>
+            <div class="place-buttons" aria-label="경주 주요 지역">
+              <button type="button" class="store-pin current" data-store="1" aria-pressed="true">매장 위치</button>
+              <button type="button" data-name="노서동" aria-pressed="false">노서동</button>
+              <button type="button" data-name="황오동" aria-pressed="false">황오동</button>
+              <button type="button" data-name="성건동" aria-pressed="false">성건동</button>
+              <button type="button" data-name="동천동" aria-pressed="false">동천동</button>
+              <button type="button" data-name="용강동" aria-pressed="false">용강동</button>
+              <button type="button" data-name="황성동" aria-pressed="false">황성동</button>
+              <button type="button" data-name="외동읍" aria-pressed="false">외동읍</button>
+              <button type="button" data-name="안강읍" aria-pressed="false">안강읍</button>
+              <button type="button" data-name="건천읍" aria-pressed="false">건천읍</button>
+              <button type="button" data-name="감포읍" aria-pressed="false">감포읍</button>
+              <button type="button" data-name="불국동" aria-pressed="false">불국동</button>
+              <button type="button" data-name="보문단지" aria-pressed="false">보문단지</button>
+            </div>
+            <details class="more-places">
+              <summary>경주 읍·면·동 더 보기</summary>
+              <div class="place-buttons">
+                <button type="button" data-name="강동면" aria-pressed="false">강동면</button>
+                <button type="button" data-name="광명동" aria-pressed="false">광명동</button>
+                <button type="button" data-name="교동" aria-pressed="false">교동</button>
+                <button type="button" data-name="구황동" aria-pressed="false">구황동</button>
+                <button type="button" data-name="남산동" aria-pressed="false">남산동</button>
+                <button type="button" data-name="내남면" aria-pressed="false">내남면</button>
+                <button type="button" data-name="노동동" aria-pressed="false">노동동</button>
+                <button type="button" data-name="덕동" aria-pressed="false">덕동</button>
+                <button type="button" data-name="도지동" aria-pressed="false">도지동</button>
+                <button type="button" data-name="동방동" aria-pressed="false">동방동</button>
+                <button type="button" data-name="동부동" aria-pressed="false">동부동</button>
+                <button type="button" data-name="문무대왕면" aria-pressed="false">문무대왕면</button>
+                <button type="button" data-name="배동" aria-pressed="false">배동</button>
+                <button type="button" data-name="배반동" aria-pressed="false">배반동</button>
+                <button type="button" data-name="보문동" aria-pressed="false">보문동</button>
+                <button type="button" data-name="북군동" aria-pressed="false">북군동</button>
+                <button type="button" data-name="북부동" aria-pressed="false">북부동</button>
+                <button type="button" data-name="사정동" aria-pressed="false">사정동</button>
+                <button type="button" data-name="산내면" aria-pressed="false">산내면</button>
+                <button type="button" data-name="서면" aria-pressed="false">서면</button>
+                <button type="button" data-name="서부동" aria-pressed="false">서부동</button>
+                <button type="button" data-name="서악동" aria-pressed="false">서악동</button>
+                <button type="button" data-name="석장동" aria-pressed="false">석장동</button>
+                <button type="button" data-name="성동동" aria-pressed="false">성동동</button>
+                <button type="button" data-name="손곡동" aria-pressed="false">손곡동</button>
+                <button type="button" data-name="신평동" aria-pressed="false">신평동</button>
+                <button type="button" data-name="암곡동" aria-pressed="false">암곡동</button>
+                <button type="button" data-name="양남면" aria-pressed="false">양남면</button>
+                <button type="button" data-name="율동" aria-pressed="false">율동</button>
+                <button type="button" data-name="인왕동" aria-pressed="false">인왕동</button>
+                <button type="button" data-name="천군동" aria-pressed="false">천군동</button>
+                <button type="button" data-name="천북면" aria-pressed="false">천북면</button>
+                <button type="button" data-name="충효동" aria-pressed="false">충효동</button>
+                <button type="button" data-name="탑동" aria-pressed="false">탑동</button>
+                <button type="button" data-name="현곡면" aria-pressed="false">현곡면</button>
+                <button type="button" data-name="황남동" aria-pressed="false">황남동</button>
+                <button type="button" data-name="황용동" aria-pressed="false">황용동</button>
+                <button type="button" data-name="효현동" aria-pressed="false">효현동</button>
+              </div>
+            </details>
+            <small><a id="google-link" href="https://www.google.com/maps/search/?api=1&amp;query=35.8399029759897,129.2073638790518" target="_blank" rel="noopener">Google 지도에서 열기</a> · <a href="https://map.naver.com/p/search/%EA%B2%BD%EC%A3%BC%20%EC%A0%9C%EC%9D%BC%ED%8E%98%EC%9D%B8%ED%8A%B8" target="_blank" rel="noopener">네이버 지도에서 매장 찾기</a></small>
+          </div>
         </div>
       </div>
     </div>
@@ -398,7 +390,7 @@ gtag('config', 'G-S3R5BS3KSG');
             <li>급한 누수·보수는 매장 전화가 가장 빠릅니다.</li>
           </ul>
           <p class="contact-call"><a href="tel:054-777-3640">054-777-3640</a></p>
-          <p class="contact-hours">월~토 07:30 ~ 19:00 · 일요일·공휴일 휴무</p>
+          <p class="contact-hours">평일 07:30~18:30 · 토요일 07:30~18:00 · 일요일·공휴일 휴무</p>
         </div>
 
         <div class="form-col">
@@ -445,7 +437,7 @@ gtag('config', 'G-S3R5BS3KSG');
             </div>
             <div class="form-actions">
               <button class="btn btn-navy" type="submit">견적 문의 보내기</button>
-              <p class="form-note">매장 직통 <a href="tel:054-777-3640">054-777-3640</a> · 월~토 07:30~19:00</p>
+              <p class="form-note">매장 직통 <a href="tel:054-777-3640">054-777-3640</a> · 평일 07:30~18:30 · 토요일 07:30~18:00</p>
             </div>
             <p class="form-status" id="quote-status" role="status" aria-live="polite" hidden></p>
             <noscript>
@@ -501,7 +493,7 @@ gtag('config', 'G-S3R5BS3KSG');
           <li><a href="./color-guide.html">색조합 자료집</a></li>
           <li><a href="./trends.html">컬러 트렌드</a></li>
           <li><a href="./sim-live.html">셀프 시뮬레이터</a></li>
-          <li><a href="./simulations.html">색 시뮬레이션</a></li>
+          <li><a href="./simulations.html">건물 색 시뮬레이션 사례</a></li>
           <li><a href="#area">서비스 지역</a></li>
           <li><a href="#store">매장 안내</a></li>
           <li><a href="#contact">견적 문의</a></li>
@@ -512,7 +504,7 @@ gtag('config', 'G-S3R5BS3KSG');
         <h3>매장 정보</h3>
         <div class="footer-info">
           <div><span class="k">주소</span>경북 경주시 금성로 252 1층 (노서동 120-19)</div>
-          <div><span class="k">영업시간</span>월~토 07:30~19:00</div>
+          <div><span class="k">영업시간</span>평일 07:30~18:30 · 토요일 07:30~18:00</div>
           <div><span class="k">취급 브랜드</span>삼화페인트 · 노루페인트 · 팬톤페인트 · 본덱스 · 테라코</div>
           <div><span class="k">길찾기</span>
             <a href="https://map.naver.com/p/search/%EA%B2%BD%EC%A3%BC%20%EC%A0%9C%EC%9D%BC%ED%8E%98%EC%9D%B8%ED%8A%B8" target="_blank" rel="noopener">네이버 지도</a>
@@ -526,9 +518,7 @@ gtag('config', 'G-S3R5BS3KSG');
       <span>© 2026 제일페인트</span>
       <span><a href="./privacy.html">개인정보 처리방침</a></span>
       <span>경주 도장·방수 시공 · 옥상 방수 · 외벽 도장 · 주차라인 도색</span>
-      <style>.refresh-btn{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;min-height:32px;border:1px solid currentColor;border-radius:999px;background:transparent;color:inherit;font:inherit;font-size:.75rem;font-weight:600;line-height:1.2;cursor:pointer;opacity:.62;transition:opacity .15s ease}.refresh-btn:hover{opacity:1}.refresh-btn:focus-visible{outline:2px solid currentColor;outline-offset:2px}</style><button class="refresh-btn" type="button" onclick="location.reload()" aria-label="페이지 새로고침"><span aria-hidden="true">&#8635;</span> 새로고침</button>
     </div>
-    <p class="vc-visitors" data-visitor-counter hidden></p>
   </div>
 </footer>
 
@@ -558,7 +548,7 @@ gtag('config', 'G-S3R5BS3KSG');
     "postalCode":"38158",
     "addressCountry":"KR"
   },
-  "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"07:30","closes":"19:00"}],
+  "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"07:30","closes":"18:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday"],"opens":"07:30","closes":"18:00"}],
   "areaServed":{"@type":"City","name":"경주시"}
 }
 </script>
@@ -576,6 +566,17 @@ gtag('config', 'G-S3R5BS3KSG');
   var onScreen = true;
   var slide = 0;
   var timer;
+
+  /* 첫 화면은 항상 모자이크 없는 매장 정면(1번)으로 고정 — 캐시·새로고침 상태와 무관하게 초기화 */
+  function freezeFirst() {
+    slides.forEach(function (item, index) {
+      item.classList.toggle('active', index === 0);
+    });
+    slide = 0;
+    caption.setAttribute('href', slides[0].dataset.href);
+    caption.querySelector('b').textContent = slides[0].dataset.title;
+    caption.querySelector('span').textContent = slides[0].dataset.work;
+  }
 
   function advance() {
     for (var offset = 1; offset < slides.length; offset++) {
@@ -597,6 +598,7 @@ gtag('config', 'G-S3R5BS3KSG');
     toggle.setAttribute('aria-label', paused ? '사진 자동 전환 재생' : '사진 자동 전환 일시정지');
     if (!paused && !document.hidden && onScreen) timer = setInterval(advance, 5500);
   }
+  freezeFirst();
   toggle.hidden = false;
   toggle.addEventListener('click', function () { paused = !paused; update(); });
   if (motion.addEventListener) motion.addEventListener('change', function (event) { paused = event.matches; update(); });
@@ -612,53 +614,70 @@ gtag('config', 'G-S3R5BS3KSG');
 </script>
 
 <script>
-/* 주요 시공 지역 — 동네 버튼을 누르면 Google 지도가 그 지역으로 바뀝니다. (API 키 불필요한 embed) */
+/* 매장·출장 지도 — 지도 1개에서 '매장 위치'와 경주 동네별 출장 지역을 전환합니다.
+   Google 지도 embed(API 키 불필요)를 쓰고, 버튼을 누를 때만 지도를 다시 그립니다. */
 (function () {
-  var homeMap = document.getElementById('city-map');
-  var placeMap = document.getElementById('place-map');
+  var map = document.getElementById('place-map');
   var caption = document.getElementById('place-title');
   var external = document.getElementById('google-link');
-  var buttons = Array.prototype.slice.call(document.querySelectorAll('.map-controls [data-name]'));
-  if (!homeMap || !placeMap || !caption || !external || !buttons.length) return;
-  var city = '경상북도 경주시';
-  var timer;
-  var selected = '';
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('.map-controls [data-name], .map-controls [data-store]'));
+  if (!map || !caption || !external || !buttons.length) return;
 
-  function showPlace(name, immediate) {
-    clearTimeout(timer);
-    var address = name ? city + ' ' + (name === '보문단지' ? '보문관광단지' : name) : city;
-    caption.textContent = name || '경주 전 지역';
-    external.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(address);
-    buttons.forEach(function (button) {
-      button.classList.toggle('current', button.dataset.name === name);
-      button.setAttribute('aria-pressed', String(button.dataset.name === selected));
-    });
-    if (!name) {
-      homeMap.hidden = false;
-      placeMap.hidden = true;
-      return;
-    }
-    function openPlace() {
-      var params = new URLSearchParams({ q: address, hl: 'ko', z: /[읍면]$/.test(name) ? '12' : '15', output: 'embed' });
-      var url = 'https://maps.google.com/maps?' + params;
-      if (placeMap.src !== url) placeMap.src = url;
-      placeMap.title = name + ' Google 지도';
-      placeMap.hidden = false;
-      homeMap.hidden = true;
-    }
-    if (immediate) openPlace(); else timer = setTimeout(openPlace, 160);
+  var STORE_LAT = '35.8399029759897';
+  var STORE_LNG = '129.2073638790518';
+  var CITY = '경상북도 경주시';
+
+  function embed(query, zoom) {
+    return 'https://maps.google.com/maps?' + new URLSearchParams({ q: query, hl: 'ko', z: String(zoom), output: 'embed' });
   }
-  function resetMap() { selected = ''; showPlace(''); }
+
+  function paint(name, isStore) {
+    buttons.forEach(function (button) {
+      var on = isStore ? !!button.dataset.store : button.dataset.name === name;
+      button.classList.toggle('current', on);
+      button.setAttribute('aria-pressed', String(on));
+    });
+  }
+
+  function showStore() {
+    var coords = STORE_LAT + ',' + STORE_LNG;
+    setMap(embed(coords, 16), '제일페인트 매장 위치 Google 지도', '제일페인트 매장');
+    external.href = 'https://www.google.com/maps/search/?api=1&query=' + coords;
+    paint(null, true);
+  }
+
+  function showArea(name) {
+    var place = name === '보문단지' ? '보문관광단지' : name;
+    var address = CITY + ' ' + place;
+    var zoom = /[읍면]$/.test(name) ? 12 : 14;
+    setMap(embed(address, zoom), name + ' Google 지도', name);
+    external.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(address);
+    paint(name, false);
+  }
+
+  function showCity() {
+    setMap(embed(CITY, 11), '경주시 전체 Google 지도', '경주 전 지역');
+    external.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(CITY);
+    paint(null, false);
+  }
+
+  function setMap(url, title, label) {
+    if (map.getAttribute('src') !== url) map.setAttribute('src', url);
+    map.title = title;
+    caption.textContent = label;
+  }
+
   buttons.forEach(function (button) {
-    var name = button.dataset.name;
-    button.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') showPlace(name); });
-    button.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch') resetMap(); });
-    button.addEventListener('focus', function () { showPlace(name); });
-    button.addEventListener('blur', function () { showPlace(selected); });
-    button.addEventListener('click', function (e) { selected = e.pointerType === 'mouse' ? '' : name; showPlace(name, true); });
+    button.addEventListener('click', function () {
+      if (button.dataset.store) showStore();
+      else showArea(button.dataset.name);
+    });
   });
+
   var reset = document.getElementById('reset-map');
-  if (reset) reset.addEventListener('click', function () { selected = ''; showPlace(''); });
+  if (reset) reset.addEventListener('click', showCity);
+
+  showStore();
 })();
 </script>
 
@@ -787,7 +806,6 @@ gtag('config', 'G-S3R5BS3KSG');
 <script src="./case-rotate.js?v=20261204a" defer></script>
 <script src="./lightbox.js?v=20261204a" defer></script>
 <script src="./analytics-events.js?v=20261122a" defer></script>
-<script src="./visitor-counter.js?v=20261122a" defer></script>
 
 </body>
 </html>
