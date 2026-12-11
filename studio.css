@@ -211,7 +211,7 @@ a{color:inherit}
   font:inherit;font-size:.82rem;font-weight:700;color:var(--ink-2);cursor:pointer;
 }
 .hero-ba button[aria-pressed="true"]{background:var(--ink);color:#fff}
-.hero-caption{margin:12px 0 0;font-size:.76rem;line-height:1.6;color:var(--muted)}
+.hero-caption{margin:12px 0 0;max-width:58%;font-size:.76rem;line-height:1.6;color:var(--muted)}
 
 /* 히어로 스튜디오 소품 카드 */
 .hero-aside{
@@ -506,7 +506,8 @@ a{color:inherit}
   .widechips{min-height:110px}
   .hero2 .hero-actions .btn{flex:1 1 100%}
   .hero-aside{right:0;bottom:-18px;width:52%}
-  .hero-chips{left:0;top:10px}
+  .hero-chips{left:10px;top:auto;bottom:12px}
+  .hero-caption{max-width:none}
   .cta{padding:28px 20px!important}
   .contact-grid{gap:20px}
   .cases-more{flex-direction:column;align-items:flex-start}
