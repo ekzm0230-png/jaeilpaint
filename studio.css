@@ -493,6 +493,13 @@ a{color:inherit}
   .brand-line-inner{grid-template-columns:1fr;gap:14px;padding-block:18px}
   .brand-line ul{max-width:none}
 }
+@media (max-width:767px){
+  .tabs .wrap{flex-wrap:nowrap!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none}
+  .tabs .wrap::-webkit-scrollbar{display:none;height:0}
+  .tab{flex:none}
+  .stats li{padding:10px 12px!important}
+  .stats b{font-size:1.05rem!important}
+}
 @media (max-width:760px){
   body::before{opacity:.3}
   #cases .cases{grid-template-columns:1fr}
