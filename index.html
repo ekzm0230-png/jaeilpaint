@@ -592,11 +592,21 @@ gtag('config', 'G-S3R5BS3KSG');
       break;
     }
   }
+  function run() {
+    clearTimeout(timer);
+    if (paused || document.hidden || !onScreen) return;
+    /* 첫 장면(매장 정면)은 넉넉히 보여 주고, 그 뒤로는 5.5초 간격으로 순환 */
+    timer = setTimeout(function () {
+      advance();
+      timer = setInterval(advance, 5500);
+    }, 9000);
+  }
   function update() {
     clearInterval(timer);
+    clearTimeout(timer);
     toggle.textContent = paused ? '▶' : 'Ⅱ';
     toggle.setAttribute('aria-label', paused ? '사진 자동 전환 재생' : '사진 자동 전환 일시정지');
-    if (!paused && !document.hidden && onScreen) timer = setInterval(advance, 5500);
+    run();
   }
   freezeFirst();
   toggle.hidden = false;
