@@ -205,6 +205,8 @@ gtag('config', 'G-S3R5BS3KSG');
 }
 </style>
 <link rel="stylesheet" href="./header.css?v=20261211a">
+<link rel="preload" href="./assets/paint-db-lite.json" as="fetch" crossorigin="anonymous">
+<link rel="stylesheet" href="./studio.css?v=20261212b">
 </head>
 <body>
 
@@ -260,6 +262,8 @@ gtag('config', 'G-S3R5BS3KSG');
           <button type="button" data-src="./assets/color-guide/shop-02.jpg" data-name="실내 벽"><img src="./assets/color-guide/shop-02.jpg" alt="실내 벽 샘플" loading="lazy"><span>실내 벽</span></button>
           <button type="button" data-src="./assets/color-guide/eddy-56-kitchen.jpg" data-name="주방 수납"><img src="./assets/color-guide/eddy-56-kitchen.jpg" alt="주방 수납 샘플" loading="lazy"><span>주방 수납</span></button>
           <button type="button" data-src="./assets/cases/oedong-exterior-before-3.jpg" data-name="외벽"><img src="./assets/cases/oedong-exterior-before-3.jpg" alt="외벽 샘플" loading="lazy"><span>외벽</span></button>
+          <button type="button" data-src="./assets/cases/oedong-exterior-wall-done-1.jpg" data-name="주택 담장"><img src="./assets/cases/oedong-exterior-wall-done-1.jpg" alt="주택 담장 벽 샘플" loading="lazy"><span>주택 담장</span></button>
+          <button type="button" data-src="./assets/cases/cafe-facade-after.jpg" data-name="상가 외벽"><img src="./assets/cases/cafe-facade-after.jpg" alt="상가 외벽 샘플" loading="lazy"><span>상가 외벽</span></button>
         </div>
       </div>
 
@@ -272,6 +276,13 @@ gtag('config', 'G-S3R5BS3KSG');
       <div class="busy" id="busy" hidden><span class="spin" aria-hidden="true"></span>사진 준비 중…</div>
     </div>
 
+
+    <div class="simresult-cta" id="simResultCta">
+      <a class="primary" href="tel:054-777-3640">이 색으로 견적 문의 · 054-777-3640</a>
+      <a href="./color-guide.html">비슷한 색조합 보기</a>
+      <button type="button" id="shareResult">결과 공유</button>
+      <button type="button" id="saveResult">이미지 저장</button>
+    </div>
     <p style="margin:9px 2px 0;font-size:.75rem;line-height:1.6;color:#6b7c72">
       <b style="color:#295646">🔒 업로드한 사진은 서버로 전송되지 않고 고객님 휴대폰 안에서만 처리됩니다.</b>
       저장 버튼을 누르기 전까지 어떤 사진도 외부로 나가지 않습니다.
@@ -413,7 +424,7 @@ gtag('config', 'G-S3R5BS3KSG');
         <h3>매장 정보</h3>
         <div class="footer-info">
           <div><span class="k">주소</span>경북 경주시 금성로 252 1층 (노서동 120-19)</div>
-          <div><span class="k">영업시간</span>평일 07:30~18:30 · 토요일 07:30~18:00</div>
+          <div><span class="k">영업시간</span>평일 07:30~18:30 · 토요일 07:30~18:00 · 일요일·공휴일 휴무</div>
           <div><span class="k">취급 브랜드</span>삼화페인트 · 노루페인트 · 팬톤페인트 · 본덱스 · 테라코</div>
           <div><span class="k">길찾기</span>
             <a href="https://map.naver.com/p/search/%EA%B2%BD%EC%A3%BC%20%EC%A0%9C%EC%9D%BC%ED%8E%98%EC%9D%B8%ED%8A%B8" target="_blank" rel="noopener">네이버 지도</a>
@@ -440,5 +451,30 @@ gtag('config', 'G-S3R5BS3KSG');
 
 <script src="./analytics-events.js?v=20261120b"></script>
 <script src="./assets/sim-live.js?v=20261206a"></script>
+<script>
+/* 결과 화면 CTA — 저장·공유 버튼을 기존 저장 로직과 연결합니다. */
+(function () {
+  var saveBtn = document.getElementById('saveResult');
+  var shareBtn = document.getElementById('shareResult');
+  var canvas = document.getElementById('cv');
+  if (saveBtn) saveBtn.addEventListener('click', function () {
+    var target = document.getElementById('save');
+    if (target && !target.disabled) target.click();
+    else alert('먼저 사진에 색을 칠해 주세요.');
+  });
+  if (shareBtn) shareBtn.addEventListener('click', function () {
+    if (!canvas || !canvas.toBlob) return;
+    canvas.toBlob(function (blob) {
+      if (!blob) return;
+      var file = new File([blob], 'jaeilpaint-color.png', { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        navigator.share({ files: [file], title: '제일페인트 색 시뮬레이션' }).catch(function () {});
+      } else {
+        alert('공유를 지원하지 않는 브라우저입니다. "이미지 저장"으로 사진첩에 저장해 주세요.');
+      }
+    });
+  });
+})();
+</script>
 </body>
 </html>

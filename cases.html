@@ -243,7 +243,9 @@ ul,ol{list-style:none;margin:0;padding:0}
 </style>
 <link rel="stylesheet" href="./lightbox.css?v=20261120b">
 <link rel="stylesheet" href="./cases-media.css?v=20261204a">
-<link rel="stylesheet" href="./header.css?v=20261211a">
+<link rel="stylesheet" href="./header.css?v=20261212a">
+<link rel="stylesheet" href="./studio.css?v=20261212a">
+<link rel="stylesheet" href="./studio.css?v=20261212b">
 </head>
 <body>
 
@@ -276,7 +278,7 @@ ul,ol{list-style:none;margin:0;padding:0}
     <p class="lead">제일페인트가 <b>직접 시공한 경주 현장 8건</b>입니다.<br>지붕·옥상 방수부터 외벽 도장, 주차라인 도색, 컬러에폭시 바닥 마감까지 — 아래 카테고리를 눌러 원하는 작업만 골라 보세요.</p>
     <ul class="stats">
       <li><b>8</b><span>시공 현장</span></li>
-      <li><b>5</b><span>작업 분야</span></li>
+      <li><b>4</b><span>작업 분야</span></li>
       <li><b>경주</b><span>시내·외동 일대</span></li>
     </ul>
   </div>
@@ -286,10 +288,9 @@ ul,ol{list-style:none;margin:0;padding:0}
   <div class="wrap">
     <button class="tab" type="button" data-filter="all" aria-pressed="true">전체<i>8</i></button>
     <button class="tab" type="button" data-filter="roof" aria-pressed="false">지붕·옥상 방수<i>3</i></button>
-    <button class="tab" type="button" data-filter="wall" aria-pressed="false">외벽·실란트<i>4</i></button>
-    <button class="tab" type="button" data-filter="parking" aria-pressed="false">주차라인<i>1</i></button>
+    <button class="tab" type="button" data-filter="wall" aria-pressed="false">외벽·실란트<i>3</i></button>
+    <button class="tab" type="button" data-filter="parking" aria-pressed="false">주차라인·노면<i>1</i></button>
     <button class="tab" type="button" data-filter="floor" aria-pressed="false">바닥·에폭시<i>1</i></button>
-    <button class="tab" type="button" data-filter="res" aria-pressed="false">주택·상가·공공<i>6</i></button>
   </div>
 </nav>
 
@@ -299,7 +300,7 @@ ul,ol{list-style:none;margin:0;padding:0}
       <p class="filter-note" id="filter-note" role="status" aria-live="polite"><b>전체 8건</b>을 보여 드립니다.</p>
 
       <div class="cases" id="cases">
-        <article class="case wide" id="case-slate-roof" data-cat="roof res">
+        <article class="case wide" id="case-slate-roof" data-cat="roof">
           <div class="case-hero" data-rotate="./assets/cases/slate-roof-detail.jpg|세라민 흑색으로 마감한 슬레이트 기와 표면의 광택과 기와 골 마감 상태;./assets/cases/slate-roof-finish.jpg|경주 주택 슬레이트 기와 지붕을 세라민 흑색으로 도장해 마감한 전경">
             <img src="./assets/cases/slate-roof-detail.jpg" width="900" height="506" alt="세라민 흑색으로 마감한 슬레이트 기와 표면의 광택과 기와 골 마감 상태" loading="lazy" decoding="async">
           </div>
@@ -312,12 +313,14 @@ ul,ol{list-style:none;margin:0;padding:0}
               <li>에어리스 도장</li>
               <li>슬레이트 기와</li>
             </ul>
+            <div class="simcta"><a class="primary" href="./sim-live.html">이 색으로 내 집 시뮬레이션</a><a href="tel:054-777-3640">전화 상담</a></div>
           </div>
         </article>
 
-        <article class="case" id="case-epoxy" data-cat="floor res">
-          <div class="case-hero">
-            <img src="./assets/cases/epoxy-floor-after.jpg" width="560" height="747" alt="경주 한옥 상가 바닥을 블루 마블 컬러에폭시 상도로 마감해 창호가 비칠 만큼 광택이 난 완성 모습" loading="lazy" decoding="async">
+        <article class="case" id="case-epoxy" data-cat="floor">
+          <div class="ba">
+            <figure><img src="./assets/cases/epoxy-floor-before.jpg" width="900" height="506" alt="경주 한옥 상가 콘크리트 바닥 샌딩 전 모습" loading="lazy" decoding="async"><figcaption>시공 전</figcaption></figure>
+            <figure class="after"><img src="./assets/cases/epoxy-floor-after.jpg" width="900" height="506" alt="블루 마블 컬러에폭시 상도로 마감한 완성 모습" loading="lazy" decoding="async"><figcaption>시공 후</figcaption></figure>
           </div>
           <div class="case-body">
             <p class="case-kind">상가 바닥 · 컬러에폭시</p>
@@ -328,10 +331,11 @@ ul,ol{list-style:none;margin:0;padding:0}
               <li>블루 컬러에폭시 중도</li>
               <li>마블 상도 마감</li>
             </ul>
+            <div class="simcta"><a class="primary" href="./sim-live.html">이 색으로 내 집 시뮬레이션</a><a href="tel:054-777-3640">전화 상담</a></div>
           </div>
         </article>
 
-        <article class="case" id="case-dongcheon" data-cat="roof parking">
+        <article class="case" id="case-dongcheon" data-cat="parking">
           <div class="case-hero" data-rotate="./assets/cases/dongcheon-roof.jpg|경주 동천동 아파트 옥상 지붕 아스팔트 싱글을 적갈색으로 도장한 모습;./assets/cases/dongcheon-parking.jpg|경주 동천동 아파트 주차구역 노면 표시를 백색 노면표지용 도료로 도색하는 작업 장면">
             <img src="./assets/cases/dongcheon-roof.jpg" width="560" height="747" alt="경주 동천동 아파트 옥상 지붕 아스팔트 싱글을 적갈색으로 도장한 모습" loading="lazy" decoding="async">
           </div>
@@ -343,10 +347,11 @@ ul,ol{list-style:none;margin:0;padding:0}
               <li>노면표지용 백색</li>
               <li>슁글 방수 마스터 적갈색</li>
             </ul>
+            <div class="simcta"><a class="primary" href="./sim-live.html">이 색으로 내 집 시뮬레이션</a><a href="tel:054-777-3640">전화 상담</a></div>
           </div>
         </article>
 
-        <article class="case" id="case-commercial" data-cat="wall res">
+        <article class="case" id="case-commercial" data-cat="wall">
           <div class="case-hero">
             <img src="./assets/cases/commercial-facade.jpg" width="900" height="563" alt="경주 상가 건물 외벽을 노랑과 진적색으로 도장한 모습 — 간판과 지점명은 모자이크 처리" loading="lazy" decoding="async">
           </div>
@@ -359,12 +364,14 @@ ul,ol{list-style:none;margin:0;padding:0}
               <li>크랙 보수</li>
               <li>지정 색상 도장</li>
             </ul>
+            <div class="simcta"><a class="primary" href="./sim-live.html">이 색으로 내 집 시뮬레이션</a><a href="tel:054-777-3640">전화 상담</a></div>
           </div>
         </article>
 
-        <article class="case" id="case-cafe" data-cat="wall res">
-          <div class="case-hero" data-rotate="./assets/cases/cafe-facade-after.jpg|상하 두 가지 색으로 도장을 마친 카페 외벽 정면 전경;./assets/cases/cafe-facade-before.jpg|보양과 고소작업차로 카페 외벽을 도장하는 시공 중 전경">
-            <img src="./assets/cases/cafe-facade-after.jpg" width="900" height="506" alt="상하 두 가지 색으로 도장을 마친 카페 외벽 정면 전경" loading="lazy" decoding="async">
+        <article class="case" id="case-cafe" data-cat="wall">
+          <div class="ba">
+            <figure><img src="./assets/cases/cafe-facade-before.jpg" width="900" height="506" alt="보양과 고소작업차로 카페 외벽을 도장하는 작업 모습" loading="lazy" decoding="async"><figcaption>시공 전</figcaption></figure>
+            <figure class="after"><img src="./assets/cases/cafe-facade-after.jpg" width="900" height="506" alt="상하 두 가지 색으로 도장을 마친 카페 외벽 정면 전경" loading="lazy" decoding="async"><figcaption>시공 후</figcaption></figure>
           </div>
           <div class="case-body">
             <p class="case-kind">상가 카페 · 외벽</p>
@@ -375,12 +382,14 @@ ul,ol{list-style:none;margin:0;padding:0}
               <li>하도 · 에어리스 도장</li>
               <li>상하 2톤 마감</li>
             </ul>
+            <div class="simcta"><a class="primary" href="./sim-live.html">이 색으로 내 집 시뮬레이션</a><a href="tel:054-777-3640">전화 상담</a></div>
           </div>
         </article>
 
         <article class="case" id="case-industrial" data-cat="roof">
-          <div class="case-hero" data-rotate="./assets/cases/industrial-done-roof.jpg|경주 산업시설 옥탑 지붕에 녹색 우레탄 상도를 마감해 시공을 완료한 전경;./assets/cases/industrial-done-3f.jpg|경주 산업시설 3층 넓은 구역에 녹색 우레탄 상도를 마감한 완료 전경;./assets/cases/industrial-urethane.jpg|경주 산업시설 옥상에 우레탄 중도를 도포해 구배를 잡는 작업 장면">
-            <img src="./assets/cases/industrial-done-roof.jpg" width="1200" height="675" alt="경주 산업시설 옥탑 지붕에 녹색 우레탄 상도를 마감해 시공을 완료한 전경" loading="lazy" decoding="async">
+          <div class="ba">
+            <figure><img src="./assets/cases/industrial-urethane.jpg" width="900" height="506" alt="경주 산업시설 옥상에 우레탄 중도를 도포해 구배를 잡는 작업 장면" loading="lazy" decoding="async"><figcaption>시공 중</figcaption></figure>
+            <figure class="after"><img src="./assets/cases/industrial-done-roof.jpg" width="900" height="506" alt="경주 산업시설 옥탑 지붕에 녹색 우레탄 상도를 마감해 시공을 완료한 전경" loading="lazy" decoding="async"><figcaption>시공 후</figcaption></figure>
           </div>
           <div class="case-body">
             <p class="case-kind">산업시설 · 옥상</p>
@@ -393,10 +402,11 @@ ul,ol{list-style:none;margin:0;padding:0}
               <li>상도 마감</li>
               <li>시공 완료</li>
             </ul>
+            <div class="simcta"><a class="primary" href="./sim-live.html">이 색으로 내 집 시뮬레이션</a><a href="tel:054-777-3640">전화 상담</a></div>
           </div>
         </article>
 
-        <article class="case" id="case-oedong" data-cat="wall res">
+        <article class="case" id="case-oedong" data-cat="roof">
           <div class="case-hero" data-rotate="./assets/cases/oedong-done-overview.jpg|경주 외동읍 공공시설 옥상 지붕 실란트 충진 및 테이프 제거를 마친 시공 완료 전경;./assets/cases/oedong-done-detail.jpg|경주 외동읍 공공시설 옥상 판넬 이음부 실란트 마감을 따라 본 완료 전경;./assets/cases/oedong-worker-sealant.jpg|경주 외동읍 공공시설 옥상 이음부에 마스킹 테이프로 폭을 잡고 프라이머를 바른 뒤 실란트를 충진하는 작업 장면">
             <img src="./assets/cases/oedong-done-overview.jpg" width="1200" height="675" alt="경주 외동읍 공공시설 옥상 지붕 실란트 충진 및 테이프 제거를 마친 시공 완료 전경" loading="lazy" decoding="async">
           </div>
@@ -417,10 +427,11 @@ ul,ol{list-style:none;margin:0;padding:0}
               <li>실란트 충진 마감</li>
               <li>시공 완료</li>
             </ul>
+            <div class="simcta"><a class="primary" href="./sim-live.html">이 색으로 내 집 시뮬레이션</a><a href="tel:054-777-3640">전화 상담</a></div>
           </div>
         </article>
 
-        <article class="case wide" id="case-oedong-exterior" data-cat="wall res">
+        <article class="case wide" id="case-oedong-exterior" data-cat="wall">
           <div class="case-hero" data-rotate="./assets/cases/oedong-exterior-done-4.jpg|경주 외동읍 공공시설 측면 출입구와 외부 기둥·보를 도장해 마감한 완료 전경;./assets/cases/oedong-exterior-done-1.jpg|경주 외동읍 공공시설 정면 외벽과 출입구 캐노피를 도장해 마감한 완료 전경;./assets/cases/oedong-exterior-done-5.jpg|경주 외동읍 공공시설 출입구 상부 캐노피와 기둥 상부 도장 완료 모습">
             <img src="./assets/cases/oedong-exterior-done-4.jpg" width="1200" height="675" alt="경주 외동읍 공공시설 측면 출입구와 외부 기둥·보를 도장해 마감한 완료 전경" loading="lazy" decoding="async">
           </div>
@@ -450,6 +461,7 @@ ul,ol{list-style:none;margin:0;padding:0}
               <li>고소작업차 작업</li>
               <li>시공 완료</li>
             </ul>
+            <div class="simcta"><a class="primary" href="./sim-live.html">이 색으로 내 집 시뮬레이션</a><a href="tel:054-777-3640">전화 상담</a></div>
           </div>
         </article>
       </div>
@@ -514,6 +526,7 @@ ul,ol{list-style:none;margin:0;padding:0}
         <h3>매장 정보</h3>
         <div class="footer-info">
           <div><span class="k">주소</span>경북 경주시 금성로 252 1층 (노서동 120-19)</div>
+          <div><span class="k">영업시간</span>평일 07:30~18:30 · 토요일 07:30~18:00 · 일요일·공휴일 휴무<br><span style="opacity:.8">일요일·공휴일 휴무</span></div>
           <div><span class="k">취급 브랜드</span>삼화페인트 · 노루페인트 · 팬톤페인트 · 본덱스 · 테라코</div>
           <div><span class="k">길찾기</span>
             <a href="https://map.naver.com/p/search/%EA%B2%BD%EC%A3%BC%20%EC%A0%9C%EC%9D%BC%ED%8E%98%EC%9D%B8%ED%8A%B8" target="_blank" rel="noopener">네이버 지도</a>
@@ -575,7 +588,7 @@ ul,ol{list-style:none;margin:0;padding:0}
 
   var labels = {
     all: '전체', roof: '지붕·옥상 방수', wall: '외벽·실란트',
-    parking: '주차라인', floor: '바닥·에폭시', res: '주택·상가·공공'
+    parking: '주차라인·노면', floor: '바닥·에폭시'
   };
 
   function apply(filter) {
