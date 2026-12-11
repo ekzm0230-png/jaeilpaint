@@ -13,10 +13,10 @@ gtag('config', 'G-S3R5BS3KSG');
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#183C33">
 <title>시공사례 전체보기 — 경주 도장·방수 8건 | 제일페인트</title>
-<meta name="description" content="경주 제일페인트가 직접 시공한 현장 8건을 모았습니다. 주택 슬레이트 기와 지붕 도장, 한옥 상가 컬러에폭시 바닥 도장, 아파트 지붕 방수·주차라인 도색, 상가 외벽 도장·크랙 보수, 카페 외벽 하도·에어리스 도장, 산업시설 옥상 우레탄 방수, 공공시설 지붕 실란트. 지붕·옥상 방수 / 외벽·실란트 / 주차라인 / 바닥·에폭시 / 주택·상가·공공으로 골라 보세요.">
+<meta name="description" content="경주 제일페인트가 직접 시공한 현장 8건을 모았습니다. 주택 슬레이트 기와 지붕 도장, 한옥 상가 컬러에폭시 바닥 도장, 아파트 지붕 방수·주차라인 도색, 상가 외벽 도장·크랙 보수, 카페 외벽 하도·에어리스 도장, 산업시설 옥상 우레탄 방수, 공공시설 지붕 실란트. 지붕·옥상 방수 / 외벽·실란트 / 주차라인·노면 / 바닥·에폭시 4개 분야로 골라 보세요.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="시공사례 전체보기 — 경주 도장·방수 8건 | 제일페인트">
-<meta property="og:description" content="경주 도장·방수 시공 현장 8건. 지붕·옥상 방수, 외벽·실란트, 주차라인, 바닥·에폭시, 주택·상가·공공 카테고리별로 확인하세요.">
+<meta property="og:description" content="경주 도장·방수 시공 현장 8건. 지붕·옥상 방수, 외벽·실란트, 주차라인·노면, 바닥·에폭시 4개 분야로 확인하세요.">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:image" content="https://ekzm0230-png.github.io/jaeilpaint/assets/og-store.jpg">
 <meta property="og:image:width" content="1200">
@@ -24,7 +24,7 @@ gtag('config', 'G-S3R5BS3KSG');
 <meta property="og:image:alt" content="경주 금성로 제일페인트 매장 정면 — NOROO·SAMHWA·팬톤 취급">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="시공사례 전체보기 — 경주 도장·방수 8건 | 제일페인트">
-<meta name="twitter:description" content="경주 도장·방수 시공 현장 8건. 지붕·옥상 방수, 외벽·실란트, 주차라인, 바닥·에폭시, 주택·상가·공공 카테고리별로 확인하세요.">
+<meta name="twitter:description" content="경주 도장·방수 시공 현장 8건. 지붕·옥상 방수, 외벽·실란트, 주차라인·노면, 바닥·에폭시 4개 분야로 확인하세요.">
 <meta name="twitter:image" content="https://ekzm0230-png.github.io/jaeilpaint/assets/og-store.jpg">
 <meta name="twitter:image:alt" content="경주 금성로 제일페인트 매장 정면">
 <link rel="canonical" href="https://ekzm0230-png.github.io/jaeilpaint/cases.html">
@@ -238,14 +238,26 @@ ul,ol{list-style:none;margin:0;padding:0}
   .homebtn{font-size:12.5px;padding:6px 9px}
   .mastin>.inquire{font-size:12.5px;padding:6px 9px}
 }
+/* ---------- 전후 비교 · 전환 동선 (디자인 복구 시 유지) ---------- */
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#fff;border-bottom:1px solid var(--line)}
+.ba figure{position:relative;margin:0;overflow:hidden;background:#F2F5EF}
+.ba img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3.2;display:block}
+.ba figcaption{position:absolute;left:8px;top:8px;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--ink);font-size:.7rem;font-weight:800;letter-spacing:.04em}
+.ba figure.after figcaption{background:rgba(24,60,51,.9);color:#fff}
+.case-body{display:flex;flex-direction:column;flex:1 1 auto}
+.simcta{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
+.case-body>.tags{margin-bottom:0}
+.simcta a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 15px;border-radius:8px;border:1px solid #D1D5DB;background:#fff;font-size:.875rem;font-weight:700;color:var(--navy);white-space:nowrap;transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+.simcta a:hover{border-color:var(--navy)}
+.simcta a.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+.simcta a.primary:hover{background:var(--navy-dark);border-color:var(--navy-dark)}
+@media (max-width:520px){.simcta a{flex:1 1 100%}}
 @media(min-width:801px) and (max-width:1060px){.mastin{gap:16px}.mast nav{gap:13px}.mast nav a{font-size:13px}.wordmark{font-size:19px}.inquire{padding:9px 14px;font-size:13px}}
 @media(min-width:1061px) and (max-width:1180px){.mastin{gap:24px}.mast nav{gap:18px}.mast nav a{font-size:14px}}
 </style>
 <link rel="stylesheet" href="./lightbox.css?v=20261120b">
 <link rel="stylesheet" href="./cases-media.css?v=20261204a">
-<link rel="stylesheet" href="./header.css?v=20261212a">
-<link rel="stylesheet" href="./studio.css?v=20261212a">
-<link rel="stylesheet" href="./studio.css?v=20261212b">
+<link rel="stylesheet" href="./header.css?v=20261213a">
 </head>
 <body>
 
@@ -301,7 +313,7 @@ ul,ol{list-style:none;margin:0;padding:0}
 
       <div class="cases" id="cases">
         <article class="case wide" id="case-slate-roof" data-cat="roof">
-          <div class="case-hero" data-rotate="./assets/cases/slate-roof-detail.jpg|세라민 흑색으로 마감한 슬레이트 기와 표면의 광택과 기와 골 마감 상태;./assets/cases/slate-roof-finish.jpg|경주 주택 슬레이트 기와 지붕을 세라민 흑색으로 도장해 마감한 전경">
+          <div class="case-hero">
             <img src="./assets/cases/slate-roof-detail.jpg" width="900" height="506" alt="세라민 흑색으로 마감한 슬레이트 기와 표면의 광택과 기와 골 마감 상태" loading="lazy" decoding="async">
           </div>
           <div class="case-body">
@@ -526,7 +538,7 @@ ul,ol{list-style:none;margin:0;padding:0}
         <h3>매장 정보</h3>
         <div class="footer-info">
           <div><span class="k">주소</span>경북 경주시 금성로 252 1층 (노서동 120-19)</div>
-          <div><span class="k">영업시간</span>평일 07:30~18:30 · 토요일 07:30~18:00 · 일요일·공휴일 휴무<br><span style="opacity:.8">일요일·공휴일 휴무</span></div>
+          <div><span class="k">영업시간</span>평일 07:30~18:30 · 토요일 07:30~18:00 · 일요일·공휴일 휴무</div>
           <div><span class="k">취급 브랜드</span>삼화페인트 · 노루페인트 · 팬톤페인트 · 본덱스 · 테라코</div>
           <div><span class="k">길찾기</span>
             <a href="https://map.naver.com/p/search/%EA%B2%BD%EC%A3%BC%20%EC%A0%9C%EC%9D%BC%ED%8E%98%EC%9D%B8%ED%8A%B8" target="_blank" rel="noopener">네이버 지도</a>

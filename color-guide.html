@@ -240,14 +240,34 @@ td:first-child{font-weight:700;color:#1F2937;white-space:nowrap}
   .homebtn{font-size:12.5px;padding:6px 9px}
   .mastin>.inquire{font-size:12.5px;padding:6px 9px}
 }
+/* ---------- 공간별 추천 3선 · 전환 동선 (디자인 복구 시 유지) ---------- */
+.reco{padding:10px 0 6px}
+.reco-head{margin:0 0 14px}
+.reco-head .eyebrow{margin:0 0 6px;font-size:.8125rem;font-weight:800;letter-spacing:.12em;color:var(--teal2)}
+.reco-head h2{margin:0 0 8px;font-size:1.35rem;letter-spacing:-.04em}
+.reco-head p{margin:0;font-size:.9375rem;line-height:1.7;color:#4B5563;max-width:44em}
+.reco-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.reco-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:border-color .15s ease}
+.reco-card:hover{border-color:#B9C6BC}
+.reco-card figure{margin:0;aspect-ratio:4/3;overflow:hidden;background:#F2F5EF}
+.reco-card figure img{width:100%;height:100%;object-fit:cover}
+.reco-card .k{margin:10px 12px 0;font-size:.75rem;font-weight:800;letter-spacing:.04em;color:#8A6A34}
+.reco-card h3{margin:3px 12px 10px;font-size:.9375rem;line-height:1.4;letter-spacing:-.03em}
+.reco-card .more{margin:auto 12px 12px;font-size:.8125rem;font-weight:700;color:var(--teal2)}
+.reco-all{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:.9375rem;font-weight:700;color:var(--navy);border-bottom:1px solid var(--line)}
+.simcta{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:14px 16px 18px;border-top:1px solid var(--line);background:#fff}
+.simcta a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 15px;border-radius:10px;border:1px solid #D1D5DB;background:#fff;font-size:.875rem;font-weight:700;color:var(--navy);white-space:nowrap;transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+.simcta a:hover{border-color:var(--navy)}
+.simcta a.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+.simcta a.primary:hover{background:var(--navy2);border-color:var(--navy2)}
+.more-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin:2px 0 26px;border:1px solid #D1D5DB;border-radius:12px;background:#fff;color:var(--navy);font-family:inherit;font-size:.9375rem;font-weight:700;cursor:pointer}
+.more-btn:hover{border-color:var(--navy)}
+@media(max-width:620px){.reco-grid{grid-template-columns:1fr;gap:8px}.reco-card{flex-direction:row;align-items:center}.reco-card figure{width:96px;flex:none;aspect-ratio:1/1}.reco-card h3{margin-top:0}.reco-card .more{margin:6px 12px 0}}
+@media(max-width:520px){.simcta a{flex:1 1 100%}}
 @media(min-width:801px) and (max-width:1060px){.mastin{gap:16px}.mast nav{gap:13px}.mast nav a{font-size:13px}.wordmark{font-size:19px}.inquire{padding:9px 14px;font-size:13px}}
 @media(min-width:1061px) and (max-width:1180px){.mastin{gap:24px}.mast nav{gap:18px}.mast nav a{font-size:14px}}
 </style>
-<link rel="stylesheet" href="./header.css?v=20261212a">
-<link rel="stylesheet" href="./studio.css?v=20261212a">
-<style>:root{--wrap:760px}</style>
-<link rel="stylesheet" href="./studio.css?v=20261212b">
-<style>:root{--wrap:760px}</style>
+<link rel="stylesheet" href="./header.css?v=20261213a">
 </head>
 <body>
 <header class="mast">

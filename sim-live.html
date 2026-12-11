@@ -31,7 +31,7 @@ gtag('config', 'G-S3R5BS3KSG');
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="./base.css?v=20261211b">
-<link rel="stylesheet" href="./studio.css?v=20261211b">
+<link rel="stylesheet" href="./studio.css?v=20261213a">
 <style>
 /* ===== 셀프 컬러 시뮬레이터 (sim-live) ===== */
 .simhero{background:linear-gradient(152deg,#122e27 0%,#1d4438 58%,#2a5747 100%);color:#e6efe4;padding:clamp(26px,4vw,40px) 0 clamp(30px,4vw,44px)}
@@ -198,15 +198,25 @@ gtag('config', 'G-S3R5BS3KSG');
   .stage.is-empty{min-height:0}
   #cv{max-height:56vh}
 }
+/* ---------- 결과 화면 전환 동선 (디자인 복구 시 유지) ---------- */
+.simresult-cta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 0}
+.simresult-cta a,.simresult-cta button{
+  display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:10px 12px;
+  border:1px solid #cfd9cd;border-radius:4px;background:#fff;color:#192b29;
+  font-family:inherit;font-size:.86rem;font-weight:700;line-height:1.3;text-align:center;cursor:pointer;
+  transition:background-color .15s ease,border-color .15s ease,color .15s ease;
+}
+.simresult-cta .primary{grid-column:1/-1;background:#183c33;border-color:#183c33;color:#fff}
+.simresult-cta .primary:hover{background:#122e27;border-color:#122e27}
+.simresult-cta a:not(.primary):hover,.simresult-cta button:hover{border-color:#183c33}
 @media(max-width:420px){
   .stage-top button{padding:6px 9px;font-size:.6875rem}
   .cc-chip{font-size:1.25rem}
   .pop-grid{grid-template-columns:repeat(auto-fill,minmax(50px,1fr))}
 }
 </style>
-<link rel="stylesheet" href="./header.css?v=20261211a">
+<link rel="stylesheet" href="./header.css?v=20261213a">
 <link rel="preload" href="./assets/paint-db-lite.json" as="fetch" crossorigin="anonymous">
-<link rel="stylesheet" href="./studio.css?v=20261212b">
 </head>
 <body>
 
