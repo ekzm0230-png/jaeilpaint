@@ -283,6 +283,7 @@ a{color:inherit}
   background:var(--ink)!important;color:#fff!important;border-radius:3px;font-weight:700;margin-top:6px;
 }
 .guidecall figure,.guidecall .guide-img{margin:0;border-radius:4px;overflow:hidden;background:#fff}
+.guidecall .guide-img img{width:100%;max-height:clamp(360px,42vw,560px);object-fit:cover}
 .widechips{display:flex;min-height:clamp(160px,20vw,260px);overflow:hidden;margin:0;border-radius:4px}
 .widechips i{flex:1;background:#CFC3AE}
 .widechips i:nth-child(2){background:#A6AC91}
