@@ -230,6 +230,10 @@ a{color:inherit}
 .hero-chips .lbl{font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .hero-chips .lbl b{display:block;margin-top:2px;font-size:10.5px;letter-spacing:-.01em;color:var(--ink);text-transform:none}
 
+/* 숫자 구분 안내 */
+.num-note{margin:14px 0 0;padding:12px 14px;background:rgba(255,255,255,.6);border-left:2px solid var(--gold);font-size:.85rem!important;line-height:1.7;color:var(--body)!important}
+.num-note b{color:var(--ink)}
+
 /* ---------- 홈: 취급 브랜드 ---------- */
 .brand-line{background:rgba(255,255,255,.42)!important;border-block:1px solid var(--line)}
 .brand-line-inner{max-width:var(--wrap);margin:auto;padding:22px clamp(20px,4vw,56px);display:grid;grid-template-columns:132px minmax(0,1fr);align-items:center;gap:clamp(16px,3vw,44px)}
