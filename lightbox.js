@@ -1,6 +1,9 @@
 /* 시공사례 사진 확대 뷰어(라이트박스) — index.html / cases.html 공통
    .case 카드 안의 사진(.case-hero / .case-grid / .case-media)을 클릭·탭하면
-   같은 사례 사진들을 좌우로 넘겨 볼 수 있습니다. */
+   같은 사례 사진들을 좌우로 넘겨 볼 수 있습니다.
+   · 카드에 data-gallery="사진|설명;사진|설명;…" 가 있으면 카드에 보이는 사진뿐 아니라
+     그 사례의 전체 사진 목록을 슬라이드로 보여 줍니다(메인 페이지 요약 카드용).
+   · 마지막 장에서 다음 → 1번, 1번에서 이전 → 마지막 장으로 끊김 없이 순환합니다. */
 (function () {
   if (document.getElementById('caseLightbox')) return;
 
@@ -42,30 +45,71 @@
   var prevBtn = overlay.querySelector('.lb-prev');
   var nextBtn = overlay.querySelector('.lb-next');
 
+  /* data-gallery 문자열을 {src, alt} 목록으로 바꿉니다. ("사진|설명;사진|설명") */
+  function parseGallery(str) {
+    return (str || '').split(';').map(function (chunk) {
+      var parts = chunk.split('|');
+      var src = (parts[0] || '').trim();
+      if (!src) return null;
+      return { src: src, alt: (parts.slice(1).join('|') || '').trim() };
+    }).filter(Boolean);
+  }
+
+  /* 상대 경로·쿼리 문자열 차이를 무시하고 같은 사진인지 비교하기 위한 경로 정규화 */
+  function normSrc(url) {
+    if (!url) return '';
+    try {
+      return new URL(url, window.location.href).pathname;
+    } catch (e) {
+      return String(url).split('?')[0].split('#')[0];
+    }
+  }
+
   function collect() {
     groups = [];
     index = new WeakMap();
     Array.prototype.forEach.call(document.querySelectorAll('.case'), function (card) {
       var imgs = card.querySelectorAll('.case-media img:not([data-lb-skip]), .case-hero img:not([data-lb-skip]), .case-grid img:not([data-lb-skip])');
-      if (!imgs.length) return;
+      var gallery = parseGallery(card.getAttribute('data-gallery'));
+      if (!imgs.length && !gallery.length) return;
       var heading = card.querySelector('h3');
       var title = heading ? (heading.textContent || '').replace(/\s+/g, ' ').trim() : '';
-      var group = { title: title, items: [] };
-      Array.prototype.forEach.call(imgs, function (img) {
-        group.items.push({
-          src: img.getAttribute('src') || img.src,
-          alt: (img.getAttribute('alt') || '').trim()
+      var group = { title: title, items: [], fixed: false };
+
+      if (gallery.length) {
+        // 카드에 선언된 전체 사진 목록을 그대로 슬라이드 항목으로 씁니다.
+        group.fixed = true;
+        group.items = gallery;
+      } else {
+        Array.prototype.forEach.call(imgs, function (img) {
+          group.items.push({
+            src: img.getAttribute('src') || img.src,
+            alt: (img.getAttribute('alt') || '').trim()
+          });
         });
-      });
+      }
       var gi = groups.push(group) - 1;
+
       Array.prototype.forEach.call(imgs, function (img, ii) {
-        index.set(img, { g: gi, i: ii });
+        var at = ii;
+        if (group.fixed) {
+          // 화면에 보이는 사진(자동 순환으로 바뀌었을 수 있음)이 전체 목록의 몇 번째인지 찾습니다.
+          var cur = normSrc(img.currentSrc || img.src);
+          at = 0;
+          for (var k = 0; k < group.items.length; k++) {
+            if (normSrc(group.items[k].src) === cur) { at = k; break; }
+          }
+        }
+        index.set(img, { g: gi, i: at });
         if (img.dataset.lbReady) return;
         img.dataset.lbReady = '1';
         img.setAttribute('role', 'button');
         img.setAttribute('tabindex', '0');
         if (!img.getAttribute('aria-label')) {
-          img.setAttribute('aria-label', (img.getAttribute('alt') || title || '시공사례 사진') + ' — 크게 보기');
+          var label = (img.getAttribute('alt') || title || '시공사례 사진');
+          if (group.items.length > 1) label += ' — 사진 ' + group.items.length + '장 크게 보기';
+          else label += ' — 크게 보기';
+          img.setAttribute('aria-label', label);
         }
         img.addEventListener('click', function () {
           var pos = syncItem(img);
@@ -82,11 +126,18 @@
     });
   }
 
-  /* 자동 순환으로 대표 사진이 바뀌었을 수 있으므로, 누른 사진의 지금 src·alt로 맞춰 둡니다. */
+  /* 자동 순환으로 대표 사진이 바뀌었을 수 있으므로, 누른 사진의 지금 위치로 맞춰 둡니다. */
   function syncItem(img) {
     var pos = index.get(img);
     if (!pos) return null;
     var group = groups[pos.g];
+    if (group && group.fixed) {
+      var cur = normSrc(img.currentSrc || img.src);
+      for (var k = 0; k < group.items.length; k++) {
+        if (normSrc(group.items[k].src) === cur) return { g: pos.g, i: k };
+      }
+      return pos;
+    }
     var item = group && group.items[pos.i];
     if (item) {
       var src = img.currentSrc || img.src;
@@ -107,7 +158,7 @@
     countEl.textContent = (current.i + 1) + ' / ' + group.items.length;
     overlay.setAttribute('data-single', String(group.items.length < 2));
 
-    // 이웃 사진 미리 받아 두기
+    // 이웃 사진 미리 받아 두기 (순환 구조라 마지막↔처음도 서로 이웃)
     [1, -1].forEach(function (dir) {
       if (group.items.length < 2) return;
       var n = (current.i + dir + group.items.length) % group.items.length;
@@ -150,6 +201,7 @@
     }
   }
 
+  /* 끝과 처음이 이어지는 무한 순환 */
   function step(direction) {
     if (!current) return;
     var group = groups[current.g];
@@ -166,20 +218,42 @@
     if (event.target === overlay || event.target === stage) close();
   });
 
-  // 모바일 좌우 스와이프
+  // 모바일 좌우 스와이프 — pointer 이벤트와 touch 이벤트가 함께 들어와도 한 번만 넘어가도록 공유 상태를 씁니다.
   var startX = null, startY = null;
-  stage.addEventListener('pointerdown', function (event) {
-    if (event.pointerType === 'mouse' && event.button !== 0) return;
-    startX = event.clientX; startY = event.clientY;
-  });
-  stage.addEventListener('pointerup', function (event) {
+  function swipeStart(x, y) {
+    if (startX !== null) return;
+    startX = x; startY = y;
+  }
+  function swipeEnd(x, y) {
     if (startX === null) return;
-    var dx = event.clientX - startX;
-    var dy = event.clientY - startY;
+    var dx = x - startX;
+    var dy = y - startY;
     startX = null; startY = null;
     if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.4) step(dx < 0 ? 1 : -1);
-  });
-  stage.addEventListener('pointercancel', function () { startX = null; startY = null; });
+  }
+  function swipeCancel() { startX = null; startY = null; }
+
+  if (window.PointerEvent) {
+    stage.addEventListener('pointerdown', function (event) {
+      if (event.pointerType === 'mouse' && event.button !== 0) return;
+      swipeStart(event.clientX, event.clientY);
+    });
+    stage.addEventListener('pointerup', function (event) {
+      swipeEnd(event.clientX, event.clientY);
+    });
+    stage.addEventListener('pointercancel', swipeCancel);
+  }
+  // iOS Safari 등 터치 이벤트를 함께 보내는 환경과 터치 전용 브라우저 모두 대응
+  stage.addEventListener('touchstart', function (event) {
+    if (event.touches.length !== 1) { swipeCancel(); return; }
+    var t = event.touches[0];
+    swipeStart(t.clientX, t.clientY);
+  }, { passive: true });
+  stage.addEventListener('touchend', function (event) {
+    var t = event.changedTouches && event.changedTouches[0];
+    if (t) swipeEnd(t.clientX, t.clientY);
+  }, { passive: true });
+  stage.addEventListener('touchcancel', swipeCancel, { passive: true });
 
   document.addEventListener('keydown', function (event) {
     if (overlay.hidden) return;

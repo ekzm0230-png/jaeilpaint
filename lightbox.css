@@ -1,5 +1,6 @@
 /* 시공사례 사진 확대 뷰어(라이트박스) — index.html / cases.html 공통 */
 .case-media img,.case-hero img,.case-grid img{cursor:zoom-in}
+.case-hero{position:relative}
 
 .lb{
   position:fixed; inset:0; z-index:9999;
@@ -18,13 +19,14 @@ body.lb-open{overflow:hidden}
 .lb-stage{
   margin:0; display:flex; align-items:center; justify-content:center;
   width:100%; height:100%; max-height:82vh; min-height:0; overflow:hidden;
+  touch-action:pan-y; -webkit-user-select:none; user-select:none;
 }
 .lb-img{
   display:block; width:auto; height:auto;
   max-width:94vw; max-height:100%;
   object-fit:contain; border-radius:6px;
   background:#0d1411; box-shadow:0 18px 60px rgba(0,0,0,.55);
-  -webkit-user-drag:none; user-select:none;
+  -webkit-user-drag:none; user-select:none; touch-action:pan-y;
 }
 
 .lb-close{
@@ -59,6 +61,23 @@ body.lb-open{overflow:hidden}
 }
 .lb-btn:hover{background:rgba(255,255,255,.22)}
 .lb-count{min-width:52px; font-size:.8rem; font-weight:700; color:rgba(255,255,255,.88); font-variant-numeric:tabular-nums}
+@media (max-width:520px){
+  .lb-btn{min-height:48px; min-width:96px; padding:0 18px; font-size:.92rem}
+  .lb-nav{gap:14px}
+}
+
+/* 메인 페이지 요약 카드 우하단 — 여러 장 사진을 눌러서 넘겨 볼 수 있다는 배지 */
+.case-badge{
+  position:absolute; right:10px; bottom:10px; z-index:2;
+  display:inline-flex; align-items:center; gap:4px;
+  padding:5px 9px 5px 7px; border-radius:999px;
+  background:rgba(10,22,18,.74); color:#fff;
+  font-size:.75rem; font-weight:700; line-height:1; letter-spacing:.01em;
+  pointer-events:none;
+  -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px);
+}
+.case-badge .ic{width:13px; height:13px; color:#fff}
+@media (prefers-reduced-motion:reduce){.case-badge{transition:none}}
 
 .lb-close:focus-visible,
 .lb-btn:focus-visible{outline:2px solid #fff; outline-offset:2px}
