@@ -31,9 +31,14 @@
   background:#eef1ea;
 }
 
+/* 세로형 사진 균일 그리드(3:4) — 호텔 로비 기둥 사례: 와이드 카드에서 4장 한 줄 */
+.case-grid.portrait > img{aspect-ratio:3 / 4}
+.case.wide .case-grid.four{--gcols:4}
+
 @media (max-width:760px){
   .case{--gcols:2}
   .case.wide{--gcols:2}
+  .case.wide .case-grid.four{--gcols:2}
   .case-hero{aspect-ratio:4 / 3}
   .case-grid > img{aspect-ratio:4 / 3}
 }
